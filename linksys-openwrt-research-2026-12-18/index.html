@@ -1,0 +1,221 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Evidence-based reuse guide for Linksys WRT1900AC v1 on OpenWrt: wireless uplink, wired AP, IoT isolation, VLANs, VPN, and model-specific limits."><title>WRT1900AC v1: firewall and useful OpenWrt roles</title><style>*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#f4f6fa;color:#17243a;font:17px/1.65 system-ui,-apple-system,sans-serif}a{color:#1556a7;text-underline-offset:3px}header{background:#14263e;color:#fff;padding:38px max(22px,calc((100% - 1100px)/2));border-bottom:5px solid #49b7a6}header .kicker{font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#8de1ce}header p{max-width:800px;margin:10px 0 0;color:#d8e3ef}.header-title{font-size:clamp(27px,4vw,43px);font-weight:750;line-height:1.15;margin:12px 0}nav{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}nav a{color:#fff;border:1px solid #64758d;border-radius:7px;padding:6px 12px;font-size:14px;text-decoration:none}main{max-width:1150px;margin:28px auto;padding:0 24px 40px}article{background:#fff;border:1px solid #dfe5ee;border-radius:12px;padding:26px 34px;box-shadow:0 6px 24px #19344a08}article>h1{font-size:25px;line-height:1.3;margin-top:0}h2{font-size:25px;margin:42px 0 16px;border-top:1px solid #dfe5ee;padding-top:24px;line-height:1.25;scroll-margin-top:20px}h2:first-of-type{margin-top:26px}p,li{max-width:96ch}li{margin:9px 0}strong{font-weight:730}code{background:#edf2f8;border-radius:4px;padding:2px 5px;font-size:.9em;overflow-wrap:anywhere}.table-wrap{overflow:auto;margin:18px -8px;border:1px solid #dce3ed;border-radius:7px}table{border-collapse:collapse;width:100%;font-size:14px;line-height:1.45;min-width:850px}th,td{text-align:left;vertical-align:top;padding:13px 14px;border-bottom:1px solid #dce3ed}th{background:#e8eff8;color:#183b65}tr:nth-child(even) td{background:#f8fafc}tr:last-child td{border-bottom:0}td:first-child{font-weight:650;min-width:165px}td:nth-child(2){min-width:135px}td:last-child{min-width:195px}.diagram{background:#edf5fa;border:1px solid #c8dceb;border-radius:8px;padding:18px;display:flex;align-items:center;justify-content:center;gap:13px;flex-wrap:wrap;margin:20px 0}.diagram span{display:block;text-align:center;background:#fff;border:1px solid #b4cadb;border-radius:7px;padding:12px 16px;font-weight:650;line-height:1.3}.diagram small{font-size:13px;color:#52687e;font-weight:400}.diagram b{font-size:14px;color:#52687e}.method{background:#f2f5f9;padding:15px 18px;border-radius:6px;color:#516278;font-size:14px;margin-top:30px}footer{text-align:center;color:#516278;padding:20px;font-size:14px}.toolbar{font-size:14px;display:flex;gap:18px;flex-wrap:wrap;margin:0 0 18px}a:focus-visible{outline:3px solid #de9320;outline-offset:3px}@media(max-width:650px){main{padding:0 12px}article{padding:20px 18px}body{font-size:16px}h2{font-size:22px}.diagram{flex-direction:column;align-items:stretch}.diagram b{text-align:center}}@media print{body{background:white;color:black;font-size:11pt}header{background:white;color:black;border-color:#777;padding:0}header p,header .kicker{color:#333}nav,.toolbar{display:none}main,article{padding:0;margin:0;border:0;box-shadow:none}.table-wrap{overflow:visible}table{min-width:0;font-size:9pt}h2{break-after:avoid}.diagram{break-inside:avoid}a{color:black}footer{display:none}}</style></head><body><header><div class="kicker">Exact-model research · checked 18 December 2026</div><div class="header-title">A firewall, or another useful role.</div><p>Choose a dedicated internal firewall, a wireless uplink or a wired access point, with exact-model limits and a practical validation plan.</p><nav aria-label="Report sections"><a href="#recommendation">Recommendation</a><a href="#yes-it-can-be-a-firewall-placement-determines-what-it-protects">Firewall placement</a><a href="#a-useful-initial-firewall-policy">Example policy</a><a href="#which-role-is-worth-choosing">Other roles</a><a href="#layout-a-useful-now-without-an-upstream-cable">No cable</a><a href="#important-wireless-findings">Driver limits</a></nav></header><main><div class="toolbar"><a href="https://github.com/mkoltsov/output/blob/main/linksys-openwrt-research-2026-12-18/index.html">Editable HTML source</a><a href="https://github.com/mkoltsov/output/blob/main/linksys-openwrt-research-2026-12-18/research.md">Markdown research</a></div><article><h1 id="firewall-and-other-useful-roles-for-a-linksys-wrt1900ac-v1">Firewall and other useful roles for a Linksys WRT1900AC v1</h1>
+<p>Research checked 18 December 2026. Exact hardware: <strong>WRT1900AC v1 / Mamba</strong>, not WRT1900AC v2 or WRT1900ACS. This guide describes proposed uses, not newly deployed configurations. Private addresses, credentials, device inventories and raw network logs are omitted.</p>
+<h2 id="recommendation">Recommendation</h2>
+<p>Keep a working Flint GL-AX1800 as the primary home router. <strong>For a security goal, the strongest extra role is a dedicated internal firewall for an IoT, guest or lab segment.</strong> Use a Wi-Fi uplink when no upstream cable is available; use a wired uplink when possible. If the goal is simply more coverage and ports, choose AP/switch mode instead. Bridging an AP onto the trusted LAN and routing an isolated security segment are different designs.</p>
+<p>A second generic firewall in front of an already protected main router adds less value than controlling which home devices can reach trusted computers and services. This is a design recommendation, not a finding that any particular home device is compromised.</p>
+<h2 id="yes-it-can-be-a-firewall-placement-determines-what-it-protects">Yes, it can be a firewall — placement determines what it protects</h2>
+<p>OpenWrt's standard <code>firewall4</code> generates nftables rules with stateful connection handling and zone policies. That is already a capable platform for routed IPv4/IPv6 access control; a large security add-on is not necessary for ordinary segmentation. <a href="https://github.com/openwrt/firewall4/blob/master/root/usr/share/firewall4/templates/ruleset.uc">Official firewall4 ruleset implementation</a></p>
+<p><strong>Traffic must cross the Linksys for it to enforce a policy on that traffic.</strong> Merely plugging it into the existing LAN does not give it control over other devices. Devices communicating directly on one shared LAN can bypass a router-level security boundary.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Firewall arrangement</th>
+<th>What it can control</th>
+<th>Fit for this hardware and situation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Internal IoT / guest / lab gateway</td>
+<td>Traffic entering or leaving a separate downstream network</td>
+<td>Recommended security role; wireless or wired uplink</td>
+</tr>
+<tr>
+<td>Primary gateway for the whole home</td>
+<td>Internet traffic and traffic routed between its networks</td>
+<td>Possible design, but requires changing the main topology and validating routed performance; no demonstrated advantage over the existing Flint</td>
+</tr>
+<tr>
+<td>Extra routed firewall in front of Flint</td>
+<td>Internet traffic crossing both routers</td>
+<td>More administration and potentially double NAT; does not isolate devices that remain together behind Flint</td>
+</tr>
+<tr>
+<td>Transparent inline Ethernet firewall</td>
+<td>Selected bridged traffic crossing an inline pair of ports</td>
+<td>Advanced experiment; requires correct bridge rules and verified packet visibility</td>
+</tr>
+<tr>
+<td>Passive monitoring box</td>
+<td>Only traffic it actually receives through a routed or mirrored observation path</td>
+<td>Observation is not enforcement; plugging into an ordinary switch port is insufficient</td>
+</tr>
+</tbody>
+</table></div>
+<p>A transparent firewall deserves particular care: ordinary firewall4 rules are generated in the nftables <code>inet</code> family, while bridged Ethernet filtering has its own <code>bridge</code> family. Hardware switching can also forward packets outside the CPU's ordinary software path. Correct modules/rules, topology and offload behavior must be demonstrated before relying on an inline bridge for security. This is not the recommended first deployment. <a href="https://wiki.nftables.org/wiki-nftables/index.php?title=Bridge_filtering">nftables bridge filtering</a>, <a href="https://docs.kernel.org/networking/switchdev.html">Linux switchdev forwarding model</a></p>
+<h2 id="a-useful-initial-firewall-policy">A useful initial firewall policy</h2>
+<p>For a small isolated segment, use clear defaults and narrow exceptions rather than a second unrestricted LAN-to-WAN router:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Traffic</th>
+<th>Proposed policy</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>IoT / guest → trusted home networks</td>
+<td>Deny by default, covering both IPv4 and IPv6</td>
+</tr>
+<tr>
+<td>IoT / guest → Internet</td>
+<td>Allow the connectivity needed by those devices</td>
+</tr>
+<tr>
+<td>IoT / guest → router services</td>
+<td>Permit necessary DHCP, DNS and IPv6 control traffic; do not broadly allow management</td>
+</tr>
+<tr>
+<td>IoT / guest → router web administration / SSH</td>
+<td>Deny; manage from the intended management path</td>
+</tr>
+<tr>
+<td>Trusted administrator → selected device</td>
+<td>Permit only the required access</td>
+</tr>
+<tr>
+<td>Media appliance → file server</td>
+<td>Explicit service exception if that appliance needs local media</td>
+</tr>
+<tr>
+<td>One isolated client → another on the same bridged segment</td>
+<td>Separate decision: use validated client isolation or separate networks if required</td>
+</tr>
+</tbody>
+</table></div>
+<p>This table is a proposed policy, not a configuration already applied. Stateful replies must continue to work. Necessary IPv6 control traffic cannot be replaced by indiscriminate blocking. Test denied paths as well as successful Internet access.</p>
+<p><strong>Preserve smart-home and media functions deliberately.</strong> A mixed network with Matter/Thread, media receivers and file servers should not be moved behind a blanket IoT rule all at once. Matter uses IPv6 and its border routers publish discovery on the adjacent network; disabling IPv6 as a shortcut can break the intended architecture. An mDNS reflector alone is also not a complete authorization policy. Start with one simple Internet-only device and add tightly scoped exceptions for services that actually need to cross the boundary. <a href="https://developers.home.google.com/matter/primer/thread-and-ipv6?hl=en">Google's Matter/Thread IPv6 architecture</a></p>
+<p>A firewall or DNS filter can restrict reachable networks and destinations. It is not a general antivirus engine and does not automatically inspect encrypted application content. Full IDS/IPS with large rule sets, deep inspection, databases and dashboards is a poor initial workload for 256 MB RAM and limited writable storage. Run heavier analysis on an existing server if a suitable observation path and concrete requirement exist; no IDS/IPS throughput has been measured here.</p>
+<h2 id="what-the-hardware-and-current-firmware-can-support">What the hardware and current firmware can support</h2>
+<ul>
+<li>The original v1 has a dual-core 1.2 GHz processor, 256 MB RAM, 128 MB physical flash, gigabit Ethernet, USB and eSATA connectivity. It remains Wi-Fi 5 hardware. <a href="https://downloads.linksys.com/downloads/datasheet/MR19065_NET_WRT_PB_14PB007_WRT1900AC-ME_UK.pdf">Original Linksys datasheet</a></li>
+<li><strong>OpenWrt 25.12.6 is currently available for this exact model.</strong> The official selector provides both initial-install and sysupgrade images. Use the model-specific image, not one for a similarly named Linksys. <a href="https://firmware-selector.openwrt.org/?id=linksys_wrt1900ac-v1&amp;target=mvebu%2Fcortexa9">Official firmware selector</a></li>
+<li>A fresh installation inspected for this research had approximately <strong>22.7 MiB of free writable overlay</strong>. Physical flash capacity is not the same as space available for add-on packages. Keep the service list short; use a separate server for large applications and persistent logs. This is an observed example, not a guaranteed value after configuration.</li>
+<li>The installed release uses <code>mwlwifi</code> revision <strong>2025-02-06 / db97edf…</strong> with 88W8864 firmware. This identifies the code relevant to the limitations below; newer upstream commits are not automatically part of the installed release. <a href="https://github.com/openwrt/openwrt/blob/v25.12.6/package/kernel/mwlwifi/Makefile">Release driver definition</a></li>
+</ul>
+<h2 id="which-role-is-worth-choosing">Which role is worth choosing?</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Role</th>
+<th>Suitability</th>
+<th>Upstream connection</th>
+<th>Main benefit</th>
+<th>Main limit</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Wired AP and switch</td>
+<td>Best for coverage and ports</td>
+<td>Ethernet to primary LAN</td>
+<td>More ports and coverage; same home network</td>
+<td>Requires a cable; provides no isolation by itself</td>
+</tr>
+<tr>
+<td>Routed Wi-Fi client feeding Ethernet</td>
+<td>Best cable-free experiment</td>
+<td>Wi-Fi station to primary AP</td>
+<td>Connects wired devices without an upstream cable</td>
+<td>Separate subnet; inbound sharing needs a plan</td>
+</tr>
+<tr>
+<td>Isolated IoT / guest / lab router</td>
+<td>Strong incremental use</td>
+<td>Ethernet WAN or Wi-Fi WAN</td>
+<td>Separate policy boundary and test environment</td>
+<td>Must explicitly block access to trusted upstream hosts</td>
+</tr>
+<tr>
+<td>Managed switch / VLAN endpoint</td>
+<td>Good advanced wired use</td>
+<td>Local wiring; trunk for upstream VLANs</td>
+<td>Assign ports and SSIDs to separate networks</td>
+<td>End-to-end VLAN configuration required</td>
+</tr>
+<tr>
+<td>Dedicated VPN subnet</td>
+<td>Useful for a concrete requirement</td>
+<td>Working Internet uplink</td>
+<td>Route selected devices through a tunnel</td>
+<td>Additional packages; speed unmeasured</td>
+</tr>
+<tr>
+<td>Small-network usage accounting</td>
+<td>Useful companion to routed mode</td>
+<td>Traffic must traverse Linksys</td>
+<td>Byte totals for downstream devices</td>
+<td>Does not observe unrelated home-network traffic</td>
+</tr>
+<tr>
+<td>Offline lab / recovery spare</td>
+<td>Useful immediately</td>
+<td>None required</td>
+<td>Test routing, DHCP and firewall changes separately</td>
+<td>No Internet service without an uplink</td>
+</tr>
+<tr>
+<td>Backup DNS / USB / Wake-on-LAN</td>
+<td>Situational</td>
+<td>Depends on the task</td>
+<td>A small, specific utility</td>
+<td>Often duplicates existing server/router functions</td>
+</tr>
+<tr>
+<td>SQM / CAKE</td>
+<td>Conditional experiment</td>
+<td>Must sit on the affected traffic path</td>
+<td>Reduce latency when a bottleneck is saturated</td>
+<td>CPU capacity and benefit must be measured</td>
+</tr>
+</tbody>
+</table></div>
+<p>The ranking is an assessment of usefulness and complexity. It is not a measured benchmark of these configurations. Supporting implementation sources are linked in the relevant sections below.</p>
+<h2 id="layout-a-useful-now-without-an-upstream-cable">Layout A: useful now without an upstream cable</h2>
+<div class="diagram" aria-label="Routed wireless uplink layout"><span>Primary router</span><b>5 GHz Wi-Fi →</b><span>Linksys Wi-Fi WAN<br><small>routing + firewall</small></span><b>Ethernet →</b><span>Test client or Pi</span></div>
+
+<p>Use <strong>ordinary station mode</strong>, often called a routed client or WISP arrangement. The Linksys joins the existing Wi-Fi as a client; its wired LAN uses a different subnet. Put the wireless uplink in its WAN firewall zone, and retain DHCP/DNS on the downstream LAN. An ordinary upstream Wi-Fi association does not require WDS or a special mesh configuration on the primary AP. Station operation is present in the pinned driver's <a href="https://github.com/kaloz/mwlwifi/blob/db97edf20fadea2617805006f5230665fadc6a8c/test/AP%2BSTA/README.txt">AP/STA instructions</a>.</p>
+<p>Start with <strong>5 GHz for the uplink and Ethernet for the downstream test client</strong>. If a local wireless network is needed too, consider the other radio for that network. An AP and station on the same radio share one channel and airtime; they are not independent backhaul and client links. Do not assume a universal 50% throughput penalty or any guaranteed speed. <a href="https://github.com/kaloz/mwlwifi/blob/db97edf20fadea2617805006f5230665fadc6a8c/core.c#L121">Pinned interface-combination definition</a></p>
+<p><strong>File-sharing consequence:</strong> normal WAN firewall rules and NAT do not let upstream home-network clients initiate arbitrary connections to a server behind the Linksys. Before moving an existing Pi server, preserve its working management connection. Then choose explicit routing and firewall permissions, carefully selected forwards, or the wired AP layout instead. SMB/NFS permissions and service bindings must also allow the chosen path. A host connected simultaneously to trusted and lab networks should not become an unintended route between them.</p>
+<p><strong>Discovery consequence:</strong> <code>.local</code> names and automatic service discovery should not be assumed to cross the routed boundary. mDNS is local-link traffic; a discovery reflector, if appropriate, does not itself grant the unicast access a service needs. <a href="https://www.rfc-editor.org/rfc/rfc6762.html">RFC 6762</a></p>
+<p>For an offline lab with the Pi connected to both routers, a simpler arrangement is to keep Internet routing on the Pi's working home-network connection and use Ethernet only for the Linksys subnet. A disconnected router must not win the Pi's default route. That arrangement does not give the Linksys an Internet uplink automatically.</p>
+<h2 id="layout-b-simple-ap-and-switch-when-coverage-is-the-goal">Layout B: simple AP and switch when coverage is the goal</h2>
+<div class="diagram" aria-label="Wired access point layout"><span>Primary router LAN<br><small>DHCP + Internet gateway</small></span><b>Ethernet →</b><span>Linksys LAN bridge<br><small>AP + switch</small></span><b>→</b><span>Wired clients<br>Wi-Fi clients</span></div>
+
+<p>Connect primary <strong>LAN to Linksys LAN</strong> for the straightforward AP arrangement. Give the Linksys a unique management address on the main subnet. The primary router remains the DHCP server, default gateway and IPv6 router-advertisement authority. Disable the Linksys's competing DHCP/RA services on that shared LAN. Its WAN socket can stay unused or be deliberately reassigned to the bridge; it does not become a LAN port merely because DHCP is disabled. The <a href="https://docs.gl-inet.com/router/en/4/interface_guide/network_mode/">GL.iNet network-mode documentation</a> describes the same core AP distinction: wired upstream, without the secondary router's NAT/DHCP role.</p>
+<p>This is the easiest layout for ordinary file sharing, casting and discovery because clients remain on the same network. It adds coverage and ports. It does <strong>not</strong> create an isolated IoT segment. Additional SSIDs or a different Wi-Fi name do not, by themselves, create a firewall boundary.</p>
+<p>Place the AP where an additional radio is useful, then measure coverage and throughput. Use channel planning rather than assuming matching the primary AP's channel is beneficial. The same SSID can be used for convenience, but clients still influence roaming decisions; matching names alone does not create a coordinated mesh.</p>
+<h2 id="layout-c-a-genuinely-separate-iot-or-experiment-network">Layout C: a genuinely separate IoT or experiment network</h2>
+<p>Give the Linksys a distinct downstream subnet and a routed upstream connection. A wired version uses <strong>primary LAN → Linksys WAN</strong>; the cable-free version uses its Wi-Fi WAN. Keep the management/trusted clients separate from an IoT SSID or port where isolation is required.</p>
+<p>The key policy is <strong>allow required Internet access, deny access to trusted home networks, and add only specific exceptions</strong>. Default LAN-to-WAN forwarding also allows reaching private hosts located on that upstream WAN network. A second NAT does not automatically prevent this. See the release’s <a href="https://github.com/openwrt/openwrt/blob/v25.12.6/package/network/config/firewall/files/firewall.config">default LAN-to-WAN forwarding policy</a>. Cover both IPv4 and IPv6; blocking only private IPv4 ranges does not isolate home devices with reachable IPv6 addresses. Device-to-device isolation within one bridged segment is another separate requirement.</p>
+<p>For a Peloton or other appliance, this can provide a dedicated SSID, Internet schedules and restricted reachability. It cannot enforce an allowance of actual tablet use, including offline apps. That needs enforcement on the tablet.</p>
+<p>A separate physical router is valuable for experiments and policies that should not affect the primary network. If the only requirement is an ordinary guest SSID, first consider the primary router's existing <a href="https://docs.gl-inet.com/router/en/4/interface_guide/guest_network/">guest-network feature</a>; another box is not automatically necessary.</p>
+<h2 id="vlans-useful-with-an-upstream-dependency">VLANs: useful, with an upstream dependency</h2>
+<p>The installed image includes DSA support for the Marvell switch. This can assign physical ports and SSIDs to different networks. A shared tagged uplink needs compatible VLAN configuration on both ends and on any intervening switch; the upstream gateway must also supply the intended routing, DHCP and firewall policies. An OpenWrt developer explains the distinction between <a href="https://lists.openwrt.org/pipermail/openwrt-devel/2022-September/039361.html">separate untagged ports and bridge VLAN filtering</a>.</p>
+<p>Do not assume a newer GL.iNet VLAN-interface guide applies to every firmware/model. Its <a href="https://docs.gl-inet.com/router/en/4/interface_guide/subnet/">Subnet documentation</a> is explicitly model/version dependent. Compatibility on an existing GL-AX1800 configuration needs verification before designing a trunk around it. A locally isolated lab does not require deploying a house-wide VLAN trunk first.</p>
+<h2 id="important-wireless-findings">Important wireless findings</h2>
+<p><strong>WPA3 support exists.</strong> OpenWrt 23.05.3 explicitly added mwlwifi WPA3 support. Old statements that this family categorically cannot use WPA3 are outdated. Client interoperability and combined SSID configurations still need testing; a device that cannot join a chosen mode may need a separate compatible configuration. <a href="https://openwrt.org/releases/23.05/notes-23.05.3">Official 23.05.3 release notes</a></p>
+<p><strong>Do not build the plan around stock 802.11s mesh.</strong> The pinned driver generically advertises mesh mode, but its interface-creation code rejects mesh unless the chip is MWL8997. The WRT1900AC v1 uses 88W8864. Thus the advertised <code>iw</code> capability is not enough to establish usable mesh on this installed stack. <a href="https://github.com/kaloz/mwlwifi/blob/db97edf20fadea2617805006f5230665fadc6a8c/mac80211.c#L188">Exact rejection check</a></p>
+<p><strong>Transparent WDS is unproven for the Linksys/Flint pair.</strong> Four-address operation must work compatibly at both ends. It is not a necessary prerequisite for a routed Wi-Fi client, and it should not be promised as a ready-made bridge here. <a href="https://wireless.docs.kernel.org/en/latest/en/users/documentation/iw.html#using-4-address-for-ap-and-client-mode">Linux Wireless four-address documentation</a></p>
+<p><strong>relayd is a fallback pseudo-bridge, not transparent Ethernet.</strong> Its implementation handles IPv4, ARP, DHCP and selected broadcast behavior. Do not assume it transports general IPv6 or every discovery protocol. Prefer routing or a wired bridge when predictable server access matters. <a href="https://github.com/openwrt/relayd/blob/master/main.c">Official relayd source</a></p>
+<h2 id="lightweight-add-ons-that-make-sense">Lightweight add-ons that make sense</h2>
+<p><strong>A VPN subnet:</strong> WireGuard plus selective routing can send chosen devices through a tunnel without altering the rest of the household. Choose this for policy separation, not an assumed speed advantage over a newer router. Validate DNS, IPv6 and tunnel-failure behavior. No WireGuard or OpenVPN speed has been measured on this device. <a href="https://github.com/openwrt/openwrt/blob/openwrt-25.12/package/network/utils/wireguard-tools/Makefile">WireGuard package</a>, <a href="https://docs.mossdef.org/pbr/1.2.2/">PBR documentation matching the current 1.2.2 package line</a></p>
+<p><strong>Usage accounting:</strong> <code>nlbwmon</code> can keep byte totals for devices whose traffic traverses the Linksys's tracked routing path. It reads conntrack data; a spare router plugged into the network does not thereby see all household traffic. Its protocol labels are substantially port-based, not decrypted application analysis. Keep retention modest and move longer-term analysis to a server. A mirror feed requires an appropriate capture tool; it does not automatically become nlbwmon data. <a href="https://github.com/jow-/nlbwmon">Upstream nlbwmon description</a></p>
+<p><strong>DNS and small utilities:</strong> dnsmasq is already part of normal router service. Lightweight blocklist integration may be useful, but another full filtering daemon often duplicates an existing AdGuard installation. A backup resolver is only useful if it can reach a working upstream independently of the failed resolver. Wake-on-LAN and a compatible USB printer are narrower, reasonable jobs. <code>p910nd</code> is a non-spooling print service, not a full print stack. <a href="https://github.com/openwrt/packages/blob/openwrt-25.12/net/adblock-fast/README.md">adblock-fast documentation</a>, <a href="https://github.com/openwrt/packages/blob/openwrt-25.12/net/etherwake/Makefile">etherwake package</a>, <a href="https://github.com/openwrt/packages/blob/openwrt-25.12/net/p910nd/Makefile">p910nd package</a></p>
+<p><strong>SQM/CAKE:</strong> investigate only if a loaded-latency test demonstrates a problem and the Linksys will handle that affected traffic. SQM schedules and shapes packets; it does not add bandwidth. A shaper on a small downstream segment does not control unrelated traffic through the primary router. Establish CPU headroom and achievable rate experimentally. <a href="https://github.com/tohojo/sqm-scripts/blob/main/README.md">SQM implementation explanation</a></p>
+<p>A full NAS, containers, databases, IDS or monitoring dashboard is a poor first choice when a more capable server is already available. USB storage does not turn this processor and limited RAM into that server. Retain the router for forwarding and small network services.</p>
+<h2 id="maintenance-and-validation-before-adopting-a-role">Maintenance and validation before adopting a role</h2>
+<p>The stable model profile has a <strong>4 MiB kernel-size constraint</strong>. The checked snapshot profile currently lacks this exact v1 model, even though stable 25.12.6 includes it. This is not a formal end-of-support announcement; it means future images must be rechecked for the exact model. Never force an incompatible image. <a href="https://downloads.openwrt.org/releases/25.12.6/targets/mvebu/cortexa9/profiles.json">Stable profiles</a>, <a href="https://downloads.openwrt.org/snapshots/targets/mvebu/cortexa9/profiles.json">snapshot profiles</a></p>
+<p>Normal OpenWrt upgrades write the alternate firmware bank and switch the next boot target. A bank preserved today can be overwritten by the next upgrade. Keep recovery images and configuration backups independently, and distinguish firmware present in another bank from a recovery boot actually tested. <a href="https://github.com/openwrt/openwrt/blob/v25.12.6/target/linux/mvebu/cortexa9/base-files/lib/upgrade/linksys.sh">Release-specific Linksys upgrade code</a></p>
+<p>Package availability in a repository is not proof of a valid installation. An earlier package-signature validation failure remains unexplained; diagnose the release/feed/key relationship before adding packages, and preserve signature verification. The basic routing/AP experiments can begin with components already in the image. Replace default administrator credentials before adding untrusted clients, and restrict management access to its intended network.</p>
+<p>Adopt a layout only after these checks:</p>
+<ol>
+<li>Preserve a working administration path and a configuration backup.</li>
+<li>Demonstrate correct default routing, DNS and reboot recovery with one test client.</li>
+<li>Measure local TCP in both directions, then routed/WAN performance where an uplink exists. A TCP test terminating on the router is not a NAT-forwarding benchmark.</li>
+<li>Test actual SMB/NFS access and discovery before moving a server permanently.</li>
+<li>For isolation, verify denied as well as allowed paths, including IPv6 and router management access.</li>
+<li>Reboot, verify the selected role persists, then migrate additional clients.</li>
+</ol>
+<p><strong>Practical order:</strong> keep the main router in service; correct any dead-end default route; create a small routed test segment with a working uplink; apply and verify its firewall boundaries; move one suitable device; expand only when required local services still work. Choose wired AP/switch mode instead if transparent coverage expansion is the actual objective. Add optional services only for a demonstrated need.</p>
+<p class="method">Method: exact-model release metadata, pinned driver and upgrade source, protocol documentation, package source and read-only device inspection. Proposed wireless uplink, AP, VLAN, VPN, SQM and IoT roles were not deployed or benchmarked during this research. Some OpenWrt wiki pages were bot-blocked; accessible primary source and release metadata were used for the central conclusions.</p></article></main><footer>Standalone document. Source links sit beside the claims they support. No device configuration is applied by this page.</footer></body></html>
