@@ -1,12 +1,48 @@
-# Useful roles for a Linksys WRT1900AC v1 running OpenWrt
+# Firewall and other useful roles for a Linksys WRT1900AC v1
 
 Research checked 18 December 2026. Exact hardware: **WRT1900AC v1 / Mamba**, not WRT1900AC v2 or WRT1900ACS. This guide describes proposed uses, not newly deployed configurations. Private addresses, credentials, device inventories and raw network logs are omitted.
 
 ## Recommendation
 
-Keep a working Flint GL-AX1800 as the primary home router. Give the Linksys a specific job: **a separate lab or IoT network with a Wi-Fi uplink now**, or **a wired access point and switch when an Ethernet uplink is available**. The second layout is the simplest long-term choice when transparent file sharing and device discovery matter. These are design recommendations, not proof that either radio will improve a particular room's coverage.
+Keep a working Flint GL-AX1800 as the primary home router. **For a security goal, the strongest extra role is a dedicated internal firewall for an IoT, guest or lab segment.** Use a Wi-Fi uplink when no upstream cable is available; use a wired uplink when possible. If the goal is simply more coverage and ports, choose AP/switch mode instead. Bridging an AP onto the trusted LAN and routing an isolated security segment are different designs.
 
-The most useful first experiment is to connect the Linksys to the primary router as a 5 GHz Wi-Fi client and test one Ethernet client behind it. This can evaluate whether its radio and placement outperform that client's own Wi-Fi. Treat improvement as a hypothesis: antenna count, a newer kernel and nominal AC1900 branding do not establish actual throughput.
+A second generic firewall in front of an already protected main router adds less value than controlling which home devices can reach trusted computers and services. This is a design recommendation, not a finding that any particular home device is compromised.
+
+## Yes, it can be a firewall — placement determines what it protects
+
+OpenWrt's standard `firewall4` generates nftables rules with stateful connection handling and zone policies. That is already a capable platform for routed IPv4/IPv6 access control; a large security add-on is not necessary for ordinary segmentation. [Official firewall4 ruleset implementation](https://github.com/openwrt/firewall4/blob/master/root/usr/share/firewall4/templates/ruleset.uc)
+
+**Traffic must cross the Linksys for it to enforce a policy on that traffic.** Merely plugging it into the existing LAN does not give it control over other devices. Devices communicating directly on one shared LAN can bypass a router-level security boundary.
+
+| Firewall arrangement | What it can control | Fit for this hardware and situation |
+|---|---|---|
+| Internal IoT / guest / lab gateway | Traffic entering or leaving a separate downstream network | Recommended security role; wireless or wired uplink |
+| Primary gateway for the whole home | Internet traffic and traffic routed between its networks | Possible design, but requires changing the main topology and validating routed performance; no demonstrated advantage over the existing Flint |
+| Extra routed firewall in front of Flint | Internet traffic crossing both routers | More administration and potentially double NAT; does not isolate devices that remain together behind Flint |
+| Transparent inline Ethernet firewall | Selected bridged traffic crossing an inline pair of ports | Advanced experiment; requires correct bridge rules and verified packet visibility |
+| Passive monitoring box | Only traffic it actually receives through a routed or mirrored observation path | Observation is not enforcement; plugging into an ordinary switch port is insufficient |
+
+A transparent firewall deserves particular care: ordinary firewall4 rules are generated in the nftables `inet` family, while bridged Ethernet filtering has its own `bridge` family. Hardware switching can also forward packets outside the CPU's ordinary software path. Correct modules/rules, topology and offload behavior must be demonstrated before relying on an inline bridge for security. This is not the recommended first deployment. [nftables bridge filtering](https://wiki.nftables.org/wiki-nftables/index.php?title=Bridge_filtering), [Linux switchdev forwarding model](https://docs.kernel.org/networking/switchdev.html)
+
+## A useful initial firewall policy
+
+For a small isolated segment, use clear defaults and narrow exceptions rather than a second unrestricted LAN-to-WAN router:
+
+| Traffic | Proposed policy |
+|---|---|
+| IoT / guest → trusted home networks | Deny by default, covering both IPv4 and IPv6 |
+| IoT / guest → Internet | Allow the connectivity needed by those devices |
+| IoT / guest → router services | Permit necessary DHCP, DNS and IPv6 control traffic; do not broadly allow management |
+| IoT / guest → router web administration / SSH | Deny; manage from the intended management path |
+| Trusted administrator → selected device | Permit only the required access |
+| Media appliance → file server | Explicit service exception if that appliance needs local media |
+| One isolated client → another on the same bridged segment | Separate decision: use validated client isolation or separate networks if required |
+
+This table is a proposed policy, not a configuration already applied. Stateful replies must continue to work. Necessary IPv6 control traffic cannot be replaced by indiscriminate blocking. Test denied paths as well as successful Internet access.
+
+**Preserve smart-home and media functions deliberately.** A mixed network with Matter/Thread, media receivers and file servers should not be moved behind a blanket IoT rule all at once. Matter uses IPv6 and its border routers publish discovery on the adjacent network; disabling IPv6 as a shortcut can break the intended architecture. An mDNS reflector alone is also not a complete authorization policy. Start with one simple Internet-only device and add tightly scoped exceptions for services that actually need to cross the boundary. [Google's Matter/Thread IPv6 architecture](https://developers.home.google.com/matter/primer/thread-and-ipv6?hl=en)
+
+A firewall or DNS filter can restrict reachable networks and destinations. It is not a general antivirus engine and does not automatically inspect encrypted application content. Full IDS/IPS with large rule sets, deep inspection, databases and dashboards is a poor initial workload for 256 MB RAM and limited writable storage. Run heavier analysis on an existing server if a suitable observation path and concrete requirement exist; no IDS/IPS throughput has been measured here.
 
 ## What the hardware and current firmware can support
 
@@ -19,7 +55,7 @@ The most useful first experiment is to connect the Linksys to the primary router
 
 | Role | Suitability | Upstream connection | Main benefit | Main limit |
 |---|---|---|---|---|
-| Wired AP and switch | Best general long-term reuse | Ethernet to primary LAN | More ports and coverage; same home network | Requires a cable; provides no isolation by itself |
+| Wired AP and switch | Best for coverage and ports | Ethernet to primary LAN | More ports and coverage; same home network | Requires a cable; provides no isolation by itself |
 | Routed Wi-Fi client feeding Ethernet | Best cable-free experiment | Wi-Fi station to primary AP | Connects wired devices without an upstream cable | Separate subnet; inbound sharing needs a plan |
 | Isolated IoT / guest / lab router | Strong incremental use | Ethernet WAN or Wi-Fi WAN | Separate policy boundary and test environment | Must explicitly block access to trusted upstream hosts |
 | Managed switch / VLAN endpoint | Good advanced wired use | Local wiring; trunk for upstream VLANs | Assign ports and SSIDs to separate networks | End-to-end VLAN configuration required |
@@ -45,7 +81,7 @@ Start with **5 GHz for the uplink and Ethernet for the downstream test client**.
 
 For an offline lab with the Pi connected to both routers, a simpler arrangement is to keep Internet routing on the Pi's working home-network connection and use Ethernet only for the Linksys subnet. A disconnected router must not win the Pi's default route. That arrangement does not give the Linksys an Internet uplink automatically.
 
-## Layout B: the best simple layout once a cable is available
+## Layout B: simple AP and switch when coverage is the goal
 
 <div class="diagram" aria-label="Wired access point layout"><span>Primary router LAN<br><small>DHCP + Internet gateway</small></span><b>Ethernet →</b><span>Linksys LAN bridge<br><small>AP + switch</small></span><b>→</b><span>Wired clients<br>Wi-Fi clients</span></div>
 
@@ -110,6 +146,6 @@ Adopt a layout only after these checks:
 5. For isolation, verify denied as well as allowed paths, including IPv6 and router management access.
 6. Reboot, verify the selected role persists, then migrate additional clients.
 
-**Practical order:** keep the main router in service; correct any dead-end default route; evaluate a routed Wi-Fi uplink with one client; retain it as an isolated network if useful; choose a wired AP/switch when transparent expansion becomes possible. Add optional services only for a demonstrated need.
+**Practical order:** keep the main router in service; correct any dead-end default route; create a small routed test segment with a working uplink; apply and verify its firewall boundaries; move one suitable device; expand only when required local services still work. Choose wired AP/switch mode instead if transparent coverage expansion is the actual objective. Add optional services only for a demonstrated need.
 
 <p class="method">Method: exact-model release metadata, pinned driver and upgrade source, protocol documentation, package source and read-only device inspection. Proposed wireless uplink, AP, VLAN, VPN, SQM and IoT roles were not deployed or benchmarked during this research. Some OpenWrt wiki pages were bot-blocked; accessible primary source and release metadata were used for the central conclusions.</p>
