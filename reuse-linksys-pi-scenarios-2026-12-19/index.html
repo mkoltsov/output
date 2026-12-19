@@ -1,0 +1,127 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Concrete projects that reuse a Raspberry Pi 400 and Linksys WRT1900AC: projector companion, workout player, AI console, physical scene button, offline media box and retro console."><title>Reuse the Pi and Linksys: useful home appliances</title><style>*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#f4f6fa;color:#17243a;font:17px/1.65 system-ui,-apple-system,sans-serif}a{color:#1556a7;text-underline-offset:3px}header{background:#14263e;color:#fff;padding:38px max(22px,calc((100% - 1100px)/2));border-bottom:5px solid #49b7a6}header .kicker{font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#8de1ce}header p{max-width:800px;margin:10px 0 0;color:#d8e3ef}.header-title{font-size:clamp(27px,4vw,43px);font-weight:750;line-height:1.15;margin:12px 0}nav{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}nav a{color:#fff;border:1px solid #64758d;border-radius:7px;padding:6px 12px;font-size:14px;text-decoration:none}main{max-width:1150px;margin:28px auto;padding:0 24px 40px}article{background:#fff;border:1px solid #dfe5ee;border-radius:12px;padding:26px 34px;box-shadow:0 6px 24px #19344a08}article>h1{font-size:25px;line-height:1.3;margin-top:0}h2{font-size:25px;margin:42px 0 16px;border-top:1px solid #dfe5ee;padding-top:24px;line-height:1.25;scroll-margin-top:20px}h2:first-of-type{margin-top:26px}p,li{max-width:96ch}li{margin:9px 0}strong{font-weight:730}code{background:#edf2f8;border-radius:4px;padding:2px 5px;font-size:.9em;overflow-wrap:anywhere}.table-wrap{overflow:auto;margin:18px -8px;border:1px solid #dce3ed;border-radius:7px}table{border-collapse:collapse;width:100%;font-size:14px;line-height:1.45;min-width:850px}th,td{text-align:left;vertical-align:top;padding:13px 14px;border-bottom:1px solid #dce3ed}th{background:#e8eff8;color:#183b65}tr:nth-child(even) td{background:#f8fafc}tr:last-child td{border-bottom:0}td:first-child{font-weight:650;min-width:165px}td:nth-child(2){min-width:135px}td:last-child{min-width:195px}.diagram{background:#edf5fa;border:1px solid #c8dceb;border-radius:8px;padding:18px;display:flex;align-items:center;justify-content:center;gap:13px;flex-wrap:wrap;margin:20px 0}.diagram span{display:block;text-align:center;background:#fff;border:1px solid #b4cadb;border-radius:7px;padding:12px 16px;font-weight:650;line-height:1.3}.diagram small{font-size:13px;color:#52687e;font-weight:400}.diagram b{font-size:14px;color:#52687e}.method{background:#f2f5f9;padding:15px 18px;border-radius:6px;color:#516278;font-size:14px;margin-top:30px}footer{text-align:center;color:#516278;padding:20px;font-size:14px}.toolbar{font-size:14px;display:flex;gap:18px;flex-wrap:wrap;margin:0 0 18px}a:focus-visible{outline:3px solid #de9320;outline-offset:3px}@media(max-width:650px){main{padding:0 12px}article{padding:20px 18px}body{font-size:16px}h2{font-size:22px}.diagram{flex-direction:column;align-items:stretch}.diagram b{text-align:center}}@media print{body{background:white;color:black;font-size:11pt}header{background:white;color:black;border-color:#777;padding:0}header p,header .kicker{color:#333}nav,.toolbar{display:none}main,article{padding:0;margin:0;border:0;box-shadow:none}.table-wrap{overflow:visible}table{min-width:0;font-size:9pt}h2{break-after:avoid}.diagram{break-inside:avoid}a{color:black}footer{display:none}}details{border:1px solid #ced9e7;border-radius:8px;margin-top:35px;padding:16px 20px}summary{cursor:pointer;font-weight:700;font-size:20px;color:#183b65}details[open]>summary{margin-bottom:25px}details section>h2:first-child{margin-top:0}details section h2{font-size:23px}</style></head><body><header><div class="kicker">Reuse what you own · research checked 19 December 2026</div><div class="header-title">Useful appliances. Existing hardware.</div><p>A projector companion, AI command screen, physical scene button or offline media box—what each build would actually do for you.</p><nav aria-label="Report sections"><a href="#my-pick-one-pi-with-three-useful-modes">My pick</a><a href="#compare-the-builds">Compare builds</a><a href="#1-a-projector-companion-for-workouts-and-films">Projector companion</a><a href="#3-turn-the-linksys-itself-into-a-scene-button-and-status-light">Router button</a><a href="#4-a-portable-offline-media-and-knowledge-box-using-both-devices">Offline box</a><a href="#what-i-would-build-first">First build</a></nav></header><main><div class="toolbar"><a href="https://github.com/mkoltsov/output/blob/main/reuse-linksys-pi-scenarios-2026-12-19/index.html">Editable HTML source</a><a href="https://github.com/mkoltsov/output/blob/main/reuse-linksys-pi-scenarios-2026-12-19/scenarios.md">Markdown research</a></div><article><h1 id="turn-the-pi-and-linksys-into-things-you-would-actually-use">Turn the Pi and Linksys into things you would actually use</h1>
+<p>Reuse scenarios checked 19 December 2026. Hardware: Raspberry Pi 400 and Linksys WRT1900AC v1 with OpenWrt. These are proposed builds using existing equipment, not a shopping list. Software presence and hardware controls were inspected read-only; the proposed appliances have not been configured or tested end to end. Private device identities, addresses, media, credentials and raw logs are omitted.</p>
+<h2 id="my-pick-one-pi-with-three-useful-modes">My pick: one Pi with three useful modes</h2>
+<p>Make the Pi a <strong>projector companion</strong> with a small launcher: <strong>Workout</strong>, <strong>Games</strong>, and <strong>AI status</strong>. Keep the main GPU computer doing generation and the home server storing the library. The Pi supplies a separate screen, keyboard and room-friendly interface. This creates a useful physical appliance rather than another backend service.</p>
+<p>The Linksys can be optional. Its most distinctive small reuse is a <strong>physical scene button and status indicator</strong>: the WPS button can request an action, and an unused LED can indicate a result. When travelling or operating without Internet, it can instead provide a private local Wi-Fi network for the Pi and personal devices.</p>
+<p>The Pi 400 is already a computer built into a keyboard, with HDMI outputs, Wi-Fi and Bluetooth. Its physical keyboard/display role is a stronger reason to use it than duplicating a server elsewhere in the house. It needs an already-owned display and compatible micro-HDMI cable for the screen-based scenarios. <a href="https://www.raspberrypi.com/products/raspberry-pi-400/">Official Pi 400 description</a></p>
+<h2 id="compare-the-builds">Compare the builds</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Build</th>
+<th>Hardware reused</th>
+<th>What you gain personally</th>
+<th>Setup effort</th>
+<th>Extra item needed only if not already owned</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Projector workout/movie companion</td>
+<td>Pi</td>
+<td>Favourite videos ready at a second screen; main TV device stays in place</td>
+<td>Low–medium</td>
+<td>Display/projector and micro-HDMI cable</td>
+</tr>
+<tr>
+<td>AI status and command console</td>
+<td>Pi</td>
+<td>Check long jobs and results away from the main desktop</td>
+<td>Medium</td>
+<td>Display/cable; phone-only interface is another option</td>
+</tr>
+<tr>
+<td>Physical scene button and job indicator</td>
+<td>Linksys, optionally Pi as controller</td>
+<td>A real button for a routine and a glanceable signal</td>
+<td>Medium custom integration</td>
+<td>No extra button or LED</td>
+</tr>
+<tr>
+<td>Offline media and knowledge suitcase</td>
+<td>Both</td>
+<td>One collection shared by phones/tablets without Internet</td>
+<td>Medium</td>
+<td>Sufficient existing local storage; HDMI is optional</td>
+</tr>
+<tr>
+<td>Retro computer/console</td>
+<td>Pi</td>
+<td>A distinct entertainment appliance on the projector</td>
+<td>Low–medium</td>
+<td>Existing controller optional; keyboard works for suitable games</td>
+</tr>
+<tr>
+<td>Movie / Workout / Good night control panel</td>
+<td>Pi, existing server if desired</td>
+<td>One action instead of several apps/remotes</td>
+<td>Medium integration</td>
+<td>Existing devices must expose their controls</td>
+</tr>
+<tr>
+<td>Private room voice terminal</td>
+<td>Pi plus existing audio hardware</td>
+<td>Hands-free routines and timers</td>
+<td>High / experimental</td>
+<td>Existing USB microphone/headset and audio output</td>
+</tr>
+<tr>
+<td>Familiar travel Wi-Fi with home access</td>
+<td>Linksys; Pi optional</td>
+<td>Devices stay together on trips while the main router remains home</td>
+<td>Medium–high validation</td>
+<td>Internet upstream; no extra router purchase</td>
+</tr>
+</tbody>
+</table></div>
+<p>Effort labels compare configuration and integration work, not promised completion times. None of these projects requires buying a new hub merely because a Pi or router is being reused.</p>
+<h2 id="1-a-projector-companion-for-workouts-and-films">1. A projector companion for workouts and films</h2>
+<p><strong>An ordinary evening:</strong> turn on the projector, choose Workout, and select a favourite saved class. Pause or skip with the Pi keyboard or a phone. The Google TV device can stay connected to the other screen instead of being moved around.</p>
+<p><strong>Build:</strong> Pi HDMI → projector/TV. Kodi provides the library and favourites. At home, read the selected media from the existing server; for independent playback, copy a modest selection to existing local storage. The Linksys is not necessary for ordinary home playback.</p>
+<p><strong>Why this is more useful than installing another media server:</strong> the Pi is the player at a second physical screen. The existing server remains the storage backend. If that second location already has an equally convenient player, this project adds little.</p>
+<p>Kodi supports network/local media, bookmarks and remote-control interfaces. The phone interface must be enabled and configured; HDMI-CEC works only if the particular projector/TV and connection support it. Installed software does not establish that hardware decoding, audio, CEC or every file format works on this exact setup. Test a representative video and seeking first. <a href="https://packages.debian.org/trixie/kodi">Kodi package</a>, <a href="https://kodi.wiki/view/Bookmarks">bookmarks</a>, <a href="https://kodi.wiki/view/Web_interface">phone/browser control</a></p>
+<p>This does not repair Peloton cadence/resistance telemetry or enforce offline tablet screen time. It is an independent, convenient way to watch the workout library.</p>
+<h2 id="2-an-ai-companion-screen-and-independent-command-station">2. An AI companion screen and independent command station</h2>
+<p><strong>During a long generation:</strong> the Pi displays a compact page showing running/queued jobs, completion or failure for tracked jobs, and links to recent outputs. Its keyboard can invoke already-validated actions. The RTX workstation continues doing all image/video generation.</p>
+<p><strong>Build:</strong> Pi browser on a TV or spare monitor → authenticated connection or tunnel → the existing workstation/server. A focused dashboard is a better starting point than assuming a large ComfyUI canvas will be comfortable on the Pi. A phone can use the same compact interface if a second display is unnecessary.</p>
+<p>ComfyUI exposes queue, history and system-information routes suitable for a status summary. A reliable arbitrary workflow percentage or ETA is not established merely by opening a separate WebSocket; job identity and event routing must be validated. Job controls should add intended work without interrupting unrelated running jobs. <a href="https://github.com/Comfy-Org/docs/blob/main/development/comfyui-server/comms_routes.mdx">Official ComfyUI routes</a></p>
+<p><strong>A second use:</strong> when the main desktop's graphical session fails, the Pi can serve as a convenient SSH console to inspect whether the operating system and jobs still respond. This only helps while the workstation's network/kernel/SSH are alive. It is not a cure for a hard lockup or a replacement for a true hardware KVM. <a href="https://www.raspberrypi.com/documentation/computers/remote-access.html">Remote-access concepts</a></p>
+<p>The physical payoff is independent access and a screen in another location. If an existing phone or laptop is already convenient for all of this, another dashboard is unnecessary.</p>
+<h2 id="3-turn-the-linksys-itself-into-a-scene-button-and-status-light">3. Turn the Linksys itself into a scene button and status light</h2>
+<p>This is a genuinely different use of the existing router's hardware.</p>
+<p><strong>Example:</strong> press its WPS button to request the selected workout on the Pi, start a timer, or run a compatible Movie routine. An unused USB indicator can show a defined busy/done/error blink pattern. Another possible use is an AI-job completion indicator visible without opening a browser.</p>
+<p><strong>Evidence:</strong> the exact Mamba device tree defines the WPS button separately from Reset and defines individually controlled USB/eSATA LEDs. The running router exposes corresponding LED-class objects and a WPS handler. Those observations establish the hardware/software hooks, not a completed automation. Physical button-event delivery and the full action/feedback path remain untested. <a href="https://github.com/torvalds/linux/blob/v6.12/arch/arm/boot/dts/marvell/armada-xp-linksys-mamba.dts#L175-L190">Exact button definitions</a>, <a href="https://github.com/torvalds/linux/blob/v6.12/arch/arm/boot/dts/marvell/armada-xp-linksys-mamba.dts#L132-L160">LED definitions</a></p>
+<p><strong>Build:</strong> a deliberately remapped WPS handler sends a local authenticated request to the controller; the Pi or existing server performs the routine and returns status. The Reset/recovery function remains separate. Choose an indicator not needed for its existing function and preserve the original handler/trigger configuration.</p>
+<p>These are fixed-colour indicators, not a programmable RGB strip. Userspace brightness and optional timer triggers provide the basic mechanism; available triggers must be checked on the installed system. <a href="https://docs.kernel.org/leds/leds-class.html">Linux LED API</a></p>
+<p><strong>Worth it when:</strong> the router is already conveniently placed and one physical routine is genuinely useful. Powering a large router solely for one tiny light is a weak trade if it otherwise has no job. It makes more sense as an extra feature of the portable box below.</p>
+<h2 id="4-a-portable-offline-media-and-knowledge-box-using-both-devices">4. A portable offline media and knowledge box using both devices</h2>
+<p><strong>At a holiday home or during an Internet outage:</strong> everyone joins one familiar Wi-Fi and opens the same preloaded collection. One phone chooses music or workout videos; another browses local reference material. An optional TV/projector gets direct HDMI playback from the Pi.</p>
+<div class="diagram" aria-label="Offline media appliance"><span>Phones / tablets<br><small>ordinary local Wi-Fi</small></span><b>↔</b><span>Linksys LAN<br><small>no Internet required</small></span><b>Ethernet ↔</b><span>Pi storage + services<br><small>optional HDMI to TV</small></span></div>
+
+<p><strong>Build:</strong> connect the Pi's Ethernet to a Linksys LAN port, give the Pi a stable local address, and configure the selected file/library services for that LAN. Copy only the wanted media before leaving. Reuse available storage; a huge home library is not assumed to fit. Current sharing bindings and client access must be checked rather than assumed to work on the portable subnet.</p>
+<p>For reference content, Kiwix Server can serve chosen offline collections through ordinary browsers, so phones do not each need a separate copy or app. Full-size archives can be large; choose content that fits the available storage. <a href="https://get.kiwix.org/en/solutions/applications/">Official Kiwix applications</a></p>
+<p>This build needs no WAN, VPN or hotel portal for its offline function. It does not fetch uncopied home files while offline. With one viewer, playing a local file directly is simpler. Its particular value is sharing one collection across several devices and optional HDMI playback.</p>
+<p>Taking the Pi away also takes any remaining services on it away. Check that consequence before making it portable; do not erase its operating system just to create this appliance.</p>
+<h2 id="5-a-retro-computer-and-projector-console">5. A retro computer and projector console</h2>
+<p><strong>A different kind of evening:</strong> switch the Pi to Games and play a small curated collection of homebrew or otherwise authorized titles. Save progress and return to the same simple menu later. The Pi 400's keyboard already suits some retro computer games; reuse a compatible controller if one is available.</p>
+<p><strong>Build:</strong> add/configure RetroArch and suitable cores on the existing Debian system, using the same HDMI connection. Start with older 2D systems and validate controls/audio/performance. The frontend alone does not include every emulator core or game, and no universal N64/PS2 performance is promised. <a href="https://packages.debian.org/trixie/retroarch">Debian ARM64 package</a>, <a href="https://docs.libretro.com/guides/rpi/">Libretro's existing-Linux installation guidance</a></p>
+<p>The Linksys is unnecessary for single-player games. It could supply an offline local network for a deliberately chosen multiplayer setup, but that is game-specific. A dedicated gaming image is an optional separate boot-medium choice later, not a reason to overwrite a service-bearing Pi now.</p>
+<h2 id="6-a-household-routine-console-using-the-pis-keyboard">6. A household routine console using the Pi's keyboard</h2>
+<p><strong>Movie:</strong> launch the appropriate media app and apply compatible lighting settings. <strong>Workout:</strong> open the chosen playlist and start a timer. <strong>Good night:</strong> stop selected playback and apply the desired lights.</p>
+<p>The existing keyboard can be the physical control surface, with a phone page as a second interface. A home-automation backend may run on the Pi or existing server; there is no requirement to buy a new computer. Home Assistant supports ordered scripts, conditions and scenes. Its Android TV Remote integration can launch apps on supported devices that provide the required service. Projector power and arbitrary remote-control functions are separate compatibility questions. <a href="https://www.home-assistant.io/docs/automation/building-blocks/">Script building blocks</a>, <a href="https://www.home-assistant.io/integrations/androidtv_remote/">Android TV Remote</a></p>
+<p>Start with one routine composed only of controls that actually work. Discovery advertisements are not proof that all functions are exposed. A Pi's Wi-Fi and Bluetooth do not give it a Zigbee radio or an infrared transmitter. An existing compatible Matter bridge may expose selected hub devices, but not every feature. <a href="https://www.home-assistant.io/integrations/matter/#using-a-matter-bridge">Matter bridge considerations</a></p>
+<p>If existing phone scenes already do this conveniently, a Pi keyboard is useful only because its physical placement improves access.</p>
+<h2 id="7-a-private-voice-terminal-if-suitable-audio-hardware-is-already-available">7. A private voice terminal, if suitable audio hardware is already available</h2>
+<p><strong>With hands occupied:</strong> ask for a timer or trigger the same proven Workout/Movie routine. The Pi is the room's microphone/audio endpoint; an existing server can handle recognition and speech generation where appropriate.</p>
+<p>The Pi 400 has no onboard microphone. This requires an already-owned compatible USB microphone/headset and an audio output, such as existing speakers or HDMI audio. Without those, it is not a zero-purchase build.</p>
+<p>The current Linux Voice Assistant project uses the ESPHome protocol and still describes itself as experimental. It has documented interaction limitations, so validate basic push-to-talk and the actual room noise before promising reliable far-field voice control. The older Wyoming Satellite project is deprecated; it is not the best basis for a new build. <a href="https://github.com/OHF-Voice/linux-voice-assistant">Current project</a>, <a href="https://github.com/rhasspy/wyoming-satellite">old project's deprecation</a>, <a href="https://www.home-assistant.io/voice_control/voice_remote_local_assistant/">local voice architecture</a></p>
+<p>This is the most experimental option here. The keyboard/phone routine is a lower-effort way to prove the useful actions first.</p>
+<h2 id="8-a-familiar-travel-network-with-access-to-home">8. A familiar travel network with access to home</h2>
+<p>The Linksys can be configured as a travelling wireless client/router while the primary Flint remains home. The phone and TV stick join its private LAN; an optional home VPN gives access to selected home services. This differs from the offline box because it needs a working upstream connection and a reachable home endpoint.</p>
+<p>The specific personal benefit is keeping personal devices together where a hotel isolates its own guests. Google documents that client isolation prevents normal Cast discovery. That supports the design rationale, not a guarantee that every hotel portal or third-party TV stick works. The Linksys's wireless uplink, captive-portal handling, reconnection and actual playback still need testing. <a href="https://support.google.com/googlecast/answer/6104965?hl=en">Google Cast requirements</a>, <a href="https://docs.gl-inet.com/router/en/4/faq/connect_to_a_hotspot_with_captive_portal/">travel-hotspot workflow</a></p>
+<p>It is a bulky, separately powered router. For one travelling device, a native private-access client may be simpler. Choose this only if the shared local Wi-Fi is a benefit you actually want.</p>
+<h2 id="what-i-would-build-first">What I would build first</h2>
+<p><strong>Start with the projector companion, then add the compact AI-status mode.</strong> This uses the Pi's distinctive keyboard/display capabilities and fits existing media, workouts and long GPU jobs. Add the Linksys WPS scene button only if its physical location makes it convenient. For using both devices as one self-contained appliance, choose the offline media box.</p>
+<p>Before deployment, preserve the Pi's existing services and browser processes; installed applications do not establish that they are ready for the proposed display role. A first validation should check the chosen screen/audio path, one representative video, keyboard/phone control, and a reboot. Add one mode at a time. GPU work stays on the main workstation, and this research does not authorize interrupting its jobs.</p>
+<p>Do not assume a free PiKVM: the Pi's HDMI sockets are outputs, and hardware KVM needs video capture plus a verified control path. Likewise, router Internet restrictions alone cannot enforce a daily allowance for offline tablet apps. Those are different problems from these reuse projects.</p>
+<p class="method">Scope: public project/hardware documentation plus read-only checks of the exact Pi and router. No new shopping, purchases, app installation, button remapping, LED changes, service restarts, firmware changes or generated-media publication formed part of this research.</p></article></main><footer>Research and proposed designs only. Source links accompany the relevant capabilities; no device configuration is applied by this page.</footer></body></html>
