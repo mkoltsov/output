@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What to run on a Raspberry Pi 400 home server</title>
+<style>
+:root{color-scheme:light;--ink:#172723;--muted:#4c6059;--line:#cfdad3;--paper:#f3f6f1;--card:#fff;--green:#174f40}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:1rem/1.6 system-ui,sans-serif}
+main{max-width:69rem;margin:auto;padding:clamp(1rem,5vw,4rem)}header{padding:clamp(1.5rem,5vw,4rem);border-radius:1rem;background:#153f34;color:#fff}
+h1,h2,h3{line-height:1.16}h1{font:700 clamp(2rem,5.5vw,4rem)/1.06 Georgia,serif;max-width:16ch;margin:0 0 1rem}header p{margin:0;max-width:54ch;color:#e3f0e9}
+h2{font-size:clamp(1.4rem,3vw,2rem);margin:2.9rem 0 .9rem}h3{font-size:1.12rem;margin:0}
+nav{display:flex;gap:.5rem 1.4rem;flex-wrap:wrap;margin:1rem 0 0}
+a{color:var(--green);font-weight:650;text-underline-offset:.17em}a:focus-visible{outline:2px solid #057a60;outline-offset:4px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,19rem),1fr));gap:1rem}
+article,.steps{background:var(--card);border:1px solid var(--line);border-radius:.85rem;padding:1.25rem}
+article p{margin:.6rem 0}.refs{font-size:.88rem;color:var(--muted);display:flex;gap:.25rem .8rem;flex-wrap:wrap}
+li+li{margin-top:.6rem}footer{color:var(--muted);border-top:1px solid var(--line);margin-top:2rem;padding-top:1rem;font-size:.9rem}
+</style>
+</head>
+<body>
+<main>
+<header>
+<h1>What to run on a Raspberry Pi 400 home server</h1>
+<p>A practical guide for a 4 GB ARM64 machine. Prioritize services that stay useful around the clock and write little data. Expand storage capacity only when an application needs it.</p>
+</header>
+<nav aria-label="On this page"><a href="#best">Best fits</a><a href="#optional">Other uses</a><a href="#offload">Workloads to offload</a><a href="#pilot">Pilot criteria</a></nav>
+<section id="best">
+<h2>Best fits for a mostly idle Pi 400</h2>
+<div class="grid">
+<article><h3>Independent uptime and job checks</h3><p>Check local services from the Pi and have a different system check the Pi’s heartbeat. Use an existing collector such as Grafana Alloy. Track outcomes such as the age of the last backup, completion of a job or time since a device last reported.</p><p><strong>Pilot.</strong> Make a noncritical test endpoint fail, then verify that an alert arrives and clears. Repeat with a missed check-in to test detection of host or uplink loss.</p><p class="refs"><a href="https://grafana.com/docs/alloy/latest/reference/components/prometheus/prometheus.exporter.blackbox/">Grafana Alloy</a><a href="https://healthchecks.io/docs/configuring_checks/">Check-in deadlines</a></p></article>
+<article><h3>Recovery and UPS monitoring</h3><p>Use the Pi as a recovery station. Keep a bootable recovery image and an independent backup, then rehearse a restore. A compatible UPS and Network UPS Tools can provide live battery data, alerts and coordinated shutdown.</p><p><strong>Pilot.</strong> Restore a directory and its permissions into an empty destination, record how long it takes, and confirm that expected application data opens. Verify live UPS data before assessing shutdown readiness.</p><p class="refs"><a href="https://restic.readthedocs.io/en/stable/050_restore.html">Restic restore guide</a><a href="https://networkupstools.org/docs/user-manual.chunked/Features.html">Network UPS Tools</a></p></article>
+<article><h3>On-demand workstation jobs</h3><p>Accept small job requests from trusted clients, wake a workstation that supports Wake-on-LAN, wait for it to become ready, then submit work over an authenticated connection. Rendering, OCR and batch conversion can use the workstation while the Pi keeps the queue and handles results.</p><p><strong>Pilot.</strong> Submit one job from the target’s usual sleep state. Record wake, readiness, result and elapsed time. Submit the same request twice to verify only one execution.</p><p class="refs"><a href="https://networkmanager.dev/docs/api/latest/settings-802-3-ethernet.html">Wake-on-LAN</a><a href="https://docs.comfy.org/development/comfyui-server/comms_routes">ComfyUI queue and history</a></p></article>
+<article><h3>Private access to local services</h3><p>Use a mesh VPN to reach services on the Pi. Add narrowly scoped subnet routes only where another device cannot run the client. Wi-Fi, the internet uplink and relay connections can limit transfers.</p><p><strong>Pilot.</strong> Open one private service from a phone on cellular. Check route and access policy and measure a representative file transfer.</p><p class="refs"><a href="https://tailscale.com/docs/features/subnet-routers">Tailscale subnet routers</a><a href="https://tailscale.com/docs/reference/connection-types">Direct and relayed connections</a></p></article>
+</div>
+</section>
+<section id="optional">
+<h2>Jobs that fit a specific need</h2>
+<div class="grid">
+<article><h3>Printer companion</h3><p>Use OctoPrint for a USB-attached printer when a dedicated local control path is useful. Keep visibility into both printer connectivity and the print job state. Test a small job locally and confirm the printer reports completion.</p><p class="refs"><a href="https://docs.octoprint.org/en/main/api/connection.html">Connection API</a><a href="https://docs.octoprint.org/en/main/api/job.html">Job API</a></p></article>
+<article><h3>Small file exchange</h3><p>SMB or NFS suits a shared working copy. Syncthing suits a selected folder that needs a copy on each device. Small initial batches limit indexing and write load. Turn on receiver versioning if you need to recover a propagated deletion and test that recovery.</p><p class="refs"><a href="https://docs.syncthing.net/users/faq.html">Syncthing FAQ</a><a href="https://docs.syncthing.net/users/versioning.html">Versioning behavior</a></p></article>
+<article><h3>Client-side media playback</h3><p>Start with Kodi reading a share. Add MiniDLNA for a TV that needs DLNA discovery or Navidrome for a small local music library. Test on the least capable client first, including subtitles and whether video decodes directly.</p><p class="refs"><a href="https://kodi.wiki/view/SMB">Kodi SMB</a><a href="https://packages.debian.org/trixie/arm64/minidlna">MiniDLNA for ARM64</a><a href="https://www.navidrome.org/docs/installation/linux/">Navidrome</a></p></article>
+<article><h3>Offline reference library</h3><p>Serve selected Kiwix archives to local browsers. Small read-only collections fit the Pi well. Check archive sizes before downloading and test that pages and search still work with upstream internet disconnected.</p><p class="refs"><a href="https://get.kiwix.org/en/faq/">Kiwix FAQ</a><a href="https://packages.debian.org/trixie/arm64/kiwix-tools">Kiwix tools for ARM64</a></p></article>
+<article><h3>DNS filtering for selected devices</h3><p>Choose Pi-hole or AdGuard Home if local DNS filtering would help. Give the Pi a stable address. Start with one client and provide a separately hosted resolver before a household rollout if DNS must keep working during maintenance.</p><p class="refs"><a href="https://docs.pi-hole.net/main/prerequisites/">Pi-hole requirements</a><a href="https://adguard-dns.io/kb/adguard-home/getting-started/">AdGuard Home</a></p></article>
+<article><h3>Home automation dashboard</h3><p>Begin with a read-only view of existing device state. Use Mosquitto if two or more consumers need shared events. Home Assistant Container can coexist with Linux. For Home Assistant’s supported Matter setup, use Home Assistant OS. Limit database retention and the entities recorded.</p><p class="refs"><a href="https://packages.debian.org/trixie/mosquitto">Mosquitto</a><a href="https://www.home-assistant.io/installation/linux">Linux installation</a><a href="https://www.home-assistant.io/integrations/matter/">Matter support</a><a href="https://www.home-assistant.io/integrations/recorder/">Recorder</a></p></article>
+<article><h3>SSD-backed backups and documents</h3><p>A dedicated USB SSD makes larger versioned backups practical. Samba can also serve a Time Machine share if a Mac needs it. For a small Paperless-ngx inbox, cap workers, send pre-OCR documents where practical and test resource use during indexing.</p><p class="refs"><a href="https://www.raspberrypi.com/documentation/computers/raspberry-pi.html#usb-mass-storage-boot">USB and boot considerations</a><a href="https://support.apple.com/en-us/102423">Time Machine destinations</a><a href="https://github.com/paperless-ngx/paperless-ngx/blob/main/docs/setup.md#running-paperless-ngx-on-less-powerful-devices">Paperless-ngx</a></p></article>
+<article><h3>Trusted ARM64 software tests</h3><p>Run a short native command when you need to confirm a project works on ARM64. Time-box it and compare its memory and disk demand. Use hosted or isolated runners for untrusted pull requests.</p><p class="refs"><a href="https://docs.github.com/en/actions/reference/runners/self-hosted-runners">Supported runner platforms</a><a href="https://docs.github.com/en/actions/reference/security/secure-use#hardening-for-self-hosted-runners">GitHub runner security</a></p></article>
+</div>
+</section>
+<section id="offload">
+<h2>Workloads that benefit from a larger host</h2>
+<div class="steps"><p>Use a larger system for regular video transcoding, large photo imports and face recognition, continuous multi-camera recording, GPU model inference, or concurrent builds. Jellyfin cautions against Pi-class hardware for its full playback workload. Immich’s normal memory requirement exceeds the Pi 400’s installed memory, and its 4 GB mode disables machine learning. Frigate benefits from dedicated detection hardware and recording storage.</p><p class="refs"><a href="https://jellyfin.org/docs/general/administration/hardware-selection/">Jellyfin hardware guide</a><a href="https://docs.immich.app/install/requirements/">Immich requirements</a><a href="https://docs.frigate.video/frigate/hardware/">Frigate hardware guide</a></p></div>
+</section>
+<section id="pilot">
+<h2>How to decide whether to keep a service</h2>
+<div class="steps"><ol>
+<li>Capture a representative week of available memory, free storage, disk writes and task latency. Use application throughput measurements for file and media roles.</li>
+<li>Pick one small workload. As initial operating targets, keep at least 1 GB of memory available during ordinary activity and leave room for updates and temporary files. Use 30 GB of disk headroom as a starting point on a roughly 250 GB system, then adjust for the workload.</li>
+<li>Measure one user-visible outcome and one failure recovery. Examples include file restoration, successful playback or an alert delivered while a test endpoint is down.</li>
+<li>Review a second representative week for sustained swap activity, storage growth or interference with existing jobs. Use a wall meter if comparing power. Each watt drawn continuously adds about 8.76 kWh per year.</li>
+</ol></div>
+</section>
+<footer>Platform reference <a href="https://www.raspberrypi.com/products/raspberry-pi-400/specifications/">Raspberry Pi 400 specifications</a>. Service fit and pilot targets are engineering recommendations.</footer>
+</main>
+</body>
+</html>
