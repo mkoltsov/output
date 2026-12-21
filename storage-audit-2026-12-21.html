@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Storage audit and unused model cleanup — 21 December 2026</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #101214;
+      --panel: #181b1f;
+      --text: #eef1f4;
+      --muted: #a8b0ba;
+      --line: #30363d;
+      --accent: #7cc7ff;
+    }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      line-height: 1.4;
+    }
+    main {
+      padding: 28px;
+      max-width: 1800px;
+      margin: 0 auto;
+    }
+    h1 {
+      margin: 0 0 16px;
+      font-size: 24px;
+      font-weight: 650;
+    }
+    .meta {
+      margin: 0 0 18px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+    .table-wrap {
+      overflow: auto;
+      border: 1px solid var(--line);
+      background: var(--panel);
+    }
+    table {
+      border-collapse: collapse;
+      width: 100%;
+      min-width: 1100px;
+    }
+    th, td {
+      border-bottom: 1px solid var(--line);
+      border-right: 1px solid var(--line);
+      padding: 9px 11px;
+      vertical-align: top;
+      text-align: left;
+      font-size: 13px;
+      white-space: pre-wrap;
+    }
+    th {
+      position: sticky;
+      top: 0;
+      z-index: 1;
+      background: #20252b;
+      color: var(--accent);
+      font-weight: 650;
+    }
+    tr:nth-child(even) td {
+      background: rgba(255,255,255,0.025);
+    }
+
+    .summary {display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin:20px 0;}
+    .card {padding:17px;border:1px solid var(--line);background:var(--panel);border-radius:10px;}
+    .card strong {display:block;font-size:27px;color:var(--accent);margin-bottom:5px;}
+    h2 {font-size:20px;margin:28px 0 12px;}
+    p,li {max-width:100ch;line-height:1.6;}
+    .note {padding:14px 18px;border-left:4px solid var(--accent);background:var(--panel);}
+    code {font-size:.92em;color:var(--accent);}
+    .compact table {min-width:650px;}
+    .scope {color:var(--muted);}
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Storage audit and unused model cleanup — 21 December 2026</h1>
+
+    <p>Completed the authorized cleanup of local LLM weights that no installed skill uses. The trained book-review model and its runtime were preserved.</p>
+    <div class="summary">
+      <div class="card"><strong>46.402 GB</strong>Unused model weights deleted</div>
+      <div class="card"><strong>55.902 GB</strong>Free space recorded after cleanup</div>
+      <div class="card"><strong>97% → 78%</strong>Root filesystem usage</div>
+    </div>
+    <p class="scope"><strong>Scope:</strong> all media content, the ongoing media migration and the pendrive are excluded. No backup, cache, game, journal or infrastructure content was deleted. GB means decimal gigabytes.</p>
+    <h2>What occupies storage</h2>
+    <p>These are selected major areas from the canonical filesystem audit, not a complete inventory. The deleted-model row shows reclaimed space; other rows show retained data. Bind-mounted alternative views were not counted as extra copies.</p>
+
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Area</th>
+<th>Allocated GB</th>
+<th>Action</th>
+<th>Evidence / scope</th></tr></thead>
+        <tbody><tr><td>Unused benchmark LLM weights</td>
+<td>46.402</td>
+<td>Deleted</td>
+<td>Seven baseline downloads deleted; no installed skill dependency; no open file or memory-map references</td></tr>
+<tr><td>Trained book-review model</td>
+<td>1.285</td>
+<td>Kept</td>
+<td>Required by the book-review skill; trained model, runtime and shared libraries kept</td></tr>
+<tr><td>Archived home snapshots, two directories</td>
+<td>26.38</td>
+<td>Kept</td>
+<td>Historical recovery copies; includes one fully verified duplicate backup set; untouched</td></tr>
+<tr><td>Shared exchange content</td>
+<td>15.39</td>
+<td>Kept</td>
+<td>Mostly game content; outside model deletion scope</td></tr>
+<tr><td>Regular backup repository</td>
+<td>14.12</td>
+<td>Kept</td>
+<td>Home and system backup archives</td></tr>
+<tr><td>Fallback recovery backup archives</td>
+<td>13.621</td>
+<td>Kept</td>
+<td>Two archive pairs match complete independent SHA-256 hashes; redundant copies left untouched</td></tr>
+<tr><td>Maintenance staging</td>
+<td>4.81</td>
+<td>Kept</td>
+<td>Separate physical staging data</td></tr>
+<tr><td>Private exchange content</td>
+<td>4.68</td>
+<td>Kept</td>
+<td>Separate from the shared exchange directory</td></tr>
+<tr><td>Codex data</td>
+<td>3.95</td>
+<td>Kept</td>
+<td>Canonical copy; alternate bind paths are not additional copies</td></tr>
+<tr><td>Application/download cache</td>
+<td>3.16</td>
+<td>Kept</td>
+<td>Canonical cache copy; no cache purge performed</td></tr>
+<tr><td>Kubernetes container storage</td>
+<td>1.87</td>
+<td>Kept</td>
+<td>Live infrastructure storage</td></tr>
+<tr><td>System journal</td>
+<td>1.60</td>
+<td>Kept</td>
+<td>Diagnostic logs retained</td></tr></tbody>
+      </table>
+    </div>
+
+    <h2>Seven unused model downloads removed</h2>
+    <p>All 102 installed skills were reviewed. Only the book-review skill required a local LLM, and it uses its separate trained model. The seven baseline models below had no skill dependency; the privileged process scan found no open weight files or model memory mappings, and no processes were unreadable during that check.</p>
+    <div class="table-wrap compact"><table><thead><tr><th>Model / quantization</th><th>Allocated GB removed</th><th>Action</th></tr></thead><tbody>
+<tr><td>LFM3-1.7B-QAD-Q4_0</td><td>1.050</td><td>Deleted</td></tr><tr><td>Qwen3.5-2B-Q4_K_M</td><td>1.281</td><td>Deleted</td></tr><tr><td>Qwen3.5-4B-Q4_K_M</td><td>2.741</td><td>Deleted</td></tr><tr><td>Qwen3.5-9B-Q4_K_M</td><td>5.681</td><td>Deleted</td></tr><tr><td>Qwen3.8-27B-UD-Q4_K_M</td><td>16.564</td><td>Deleted</td></tr><tr><td>gemma-4-12b-it-qat-q4_0</td><td>6.976</td><td>Deleted</td></tr><tr><td>gpt-oss-20b-MXFP4</td><td>12.110</td><td>Deleted</td></tr>
+    </tbody></table></div>
+    <h2>Preserved workflow and manual model catalog</h2>
+    <p>The trained book-review model occupies approximately <strong>1.285 GB</strong> and was kept with its executable runtime and required shared libraries. Its file identity was verified unchanged after cleanup.</p>
+    <p>The manual <code>t640-llm</code> model catalog was preserved. Selecting one of the removed baseline models manually now requires downloading its weights again; this is separate from the skill-driven trained book-review workflow.</p>
+    <h2>Apparent duplicates versus real duplicates</h2>
+    <p>Several directories are exposed through bind mounts: multiple paths refer to the <strong>same device and inode</strong>. These are alternative views of one copy, not additional stored copies. Removing data through an alias would affect the same underlying data.</p>
+    <p>Separately, <strong>two backup archive pairs are genuine physical duplicates</strong>: each pair has different inodes, a single hard link per file, matching full-file SHA-256 hashes and stable file metadata during verification. One redundant set occupies <strong>13.621 GB</strong>. Those archives remain untouched because their deletion was outside the model-cleanup authorization.</p>
+    <h2>Evidence and privacy</h2>
+    <p class="note">The deletion receipt records seven exact model files, their allocated sizes, absence of active references, preserved-model identity and the before/after free-space measurement. Complete checksums established both backup duplicate pairs. Raw paths, user and host identifiers, process details, source backup filenames, hashes and private records are excluded from this public report.</p>
+    <p class="scope">Audit date: 21 December 2026. Free space and percentage values above describe the cleanup checkpoint; concurrent workloads can change them afterward.</p>
+  </main>
+</body>
+</html>
