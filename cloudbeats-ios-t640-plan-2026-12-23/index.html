@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Sourced CloudBeats iOS findings and a future private, rules-based listening-history workflow. Plan only.">
+<title>CloudBeats iOS · Listening-history plan</title>
+<style>
+:root{--ink:#18293d;--muted:#536579;--blue:#164a74;--green:#126557;--paper:#f3f6f9;--line:#d8e1e9;--amber:#865816}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}header{background:linear-gradient(120deg,#102d48,#14574f);color:white;padding:56px max(24px,calc((100vw - 1100px)/2)) 42px}header p{max-width:800px;color:#dbeaf0;font-size:1.1rem}.eyebrow{letter-spacing:.13em;text-transform:uppercase;font-size:.75rem;font-weight:750}h1{font-size:clamp(2rem,4.7vw,3.6rem);line-height:1.12;max-width:900px;margin:12px 0 22px}h2{font-size:1.65rem;line-height:1.2;margin:0 0 18px}h3{font-size:1.1rem;margin:0 0 10px}a{color:#135c91;text-underline-offset:3px}header a{color:#e0f4ff}nav{display:flex;gap:20px;flex-wrap:wrap;margin-top:26px;font-size:.9rem}.wrap{max-width:1148px;padding:30px 24px 64px;margin:auto}section{margin:26px 0 38px;scroll-margin-top:20px}.card{background:white;border:1px solid var(--line);border-radius:14px;padding:24px}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}.two{grid-template-columns:repeat(2,minmax(0,1fr))}.card p:last-child{margin-bottom:0}.muted,small{color:var(--muted)}.pill{display:inline-block;font-size:.73rem;font-weight:750;padding:4px 9px;border-radius:20px;background:#e7f0f8;color:var(--blue);margin:0 6px 8px 0}.good{background:#e0f2e9;color:#0e5b42}.test{background:#fff0d7;color:#80550e}.plan{background:#ebe9fa;color:#55458b}.banner{background:#eaf2f8;border-left:5px solid var(--blue);padding:18px 22px;border-radius:6px}.notice{background:#fff5e6;border-left-color:#a06b13}.sources{font-size:.9rem}ul,ol{padding-left:23px}li{margin:7px 0}code{font-size:.88em;background:#edf2f6;padding:2px 5px;border-radius:4px;overflow-wrap:anywhere}.flow{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;counter-reset:steps}.flow article{background:#fff;border:1px solid var(--line);border-top:4px solid var(--green);padding:20px;border-radius:10px}.flow article:before{counter-increment:steps;content:"0" counter(steps);font-size:.78rem;font-weight:800;color:var(--green);display:block;margin-bottom:6px}.flow p{font-size:.94rem;margin:5px 0 0}.tablebox{overflow-x:auto;background:white;border:1px solid var(--line);border-radius:12px}table{border-collapse:collapse;width:100%;font-size:.94rem}th,td{text-align:left;vertical-align:top;padding:16px;border-bottom:1px solid var(--line)}th{background:#e9eff5}tr:last-child td{border:0}td:first-child{width:23%;font-weight:650}td:last-child{width:26%}details{background:white;border:1px solid var(--line);border-radius:10px;padding:18px 22px;margin:12px 0}summary{font-weight:700;cursor:pointer}footer{border-top:1px solid var(--line);padding-top:24px;font-size:.85rem;color:var(--muted)}.checks li{padding:4px 0}.checks strong{display:block}.rule{font-size:1.15rem;line-height:1.5;color:#184e65}.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}@media(max-width:800px){.grid,.two,.flow{grid-template-columns:1fr}header{padding:36px 24px}th,td{padding:12px;min-width:180px}.wrap{padding:22px 18px 46px}}@media print{body{background:white;font-size:11pt}header{background:white;color:#111;padding:0 0 20px}header p{color:#333}nav{display:none}.wrap{padding:20px 0}section,.card,details{break-inside:avoid}.grid,.flow{display:block}.card,.flow article{margin-bottom:12px}a{color:#222}details{display:block}}
+</style>
+</head>
+<body>
+<header>
+ <div class="eyebrow">Research & future design · iPhone focus</div>
+ <h1>CloudBeats iOS and a personal playlist workflow</h1>
+ <p>CloudBeats can play a Google Drive collection. A future private workflow can reuse personal history and a verified catalogue to select available music. Phone import and feedback capabilities need to be tested rather than assumed.</p>
+ <span class="pill plan">Plan only</span><span class="pill good">No playlists generated</span><span class="pill plan">Playlist automation: plan only</span>
+ <nav aria-label="Sections"><a href="#cloudbeats">CloudBeats evidence</a><a href="#history">History inputs</a><a href="#workflow">Future workflow</a><a href="#phone">Phone acceptance</a><a href="#sources">Sources</a></nav>
+</header>
+<main class="wrap">
+ <div class="banner"><strong>Recommended foundation:</strong> existing user-owned local history plus an optional user-requested Spotify Extended Streaming History export; a closed, verified cloud-music SQLite snapshot; and transparent local matching rules. Incremental Spotify API polling is an optional later addition.</div>
+
+ <section id="cloudbeats">
+  <h2>CloudBeats iOS: evidence and limits</h2>
+  <div class="grid">
+   <article class="card"><span class="pill good">Documented</span><h3>Drive, formats and scanning</h3><p>The iOS listing supports Google Drive, MP3, WAV, M4A, FLAC and ALAC. Its library groups artist, album and genre. A separate catalogue database does not repair embedded tags.</p><p class="sources"><a href="https://apps.apple.com/us/app/cloudbeats-cloud-music-player/id573192227">Official iOS listing</a></p></article>
+   <article class="card"><span class="pill good">Developer-confirmed</span><h3>Scan before M3U import</h3><p>A developer response dated 8 May 2022 says to use <strong>Scan & Add to Library before importing an M3U</strong>. This confirms import support, not every possible path syntax.</p><p class="sources"><a href="https://apps.apple.com/pl/app/cloudbeats-cloud-music-player/id573192227">Developer response</a></p></article>
+   <article class="card"><span class="pill test">Phone test needed</span><h3>External file ≠ live playlist</h3><p>No reviewed official source defines an external-M3U watcher, automatic overwrite refresh, Google Drive path grammar or a public playlist-import API.</p><p class="sources"><a href="https://www.cloudbeatsapp.com/help">Current official help</a></p></article>
+  </div>
+  <div class="tablebox" style="margin-top:18px">
+   <table><caption class="sr-only">CloudBeats capability evidence</caption><thead><tr><th>Question</th><th>What the evidence supports</th><th>What remains unverified</th></tr></thead><tbody>
+    <tr><td>Full listening history</td><td>Official release notes introduced recently played albums/playlists in November 2021. <a href="https://apps.apple.com/us/app/cloudbeats-cloud-music-player/id573192227">Source</a></td><td>A complete timestamped per-track export, history API or webhook was not found.</td></tr>
+    <tr><td>Last.fm feedback</td><td>A 17 August 2017 developer reply listed paid scrobbling. A 2025 discussion still asks whether it exists. <a href="https://apps.apple.com/pl/app/cloudbeats-offline-music/id681144772?platform=ipad&amp;see-all=reviews">Historical statement</a> · <a href="https://www.reddit.com/r/lastfm/comments/1k49w6e/scrobbling_via_cloudbeats_ios/">User discussion</a></td><td>Current availability, sign-in and successful scrobbles on the installed app.</td></tr>
+    <tr><td>M3U encoding and paths</td><td>A detailed 2 January 2022 iOS/Nextcloud test used plain UTF-8 M3U, forward slashes, cloud-root absolute paths and literal spaces. <a href="https://dededemio.hatenablog.jp/entry/2022/01/02/082013">Dated test</a></td><td>Current Google Drive mapping; relative paths, M3U8, percent escaping, BOM and extended metadata.</td></tr>
+    <tr><td>Siri / Shortcuts</td><td>July 2022 release notes document playing an artist, album or existing playlist and a shortcut to play a playlist. <a href="https://apps.apple.com/pl/app/cloudbeats-cloud-music-player/id573192227">Official release history</a></td><td>No documented action found for importing M3U, rescanning, exporting history or silently refreshing an external playlist.</td></tr>
+    <tr><td>Refresh and offline copies</td><td>Help documents pull-down folder refresh and warns iOS can suspend scans/downloads in the background. <a href="https://www.cloudbeatsapp.com/help">Official help</a></td><td>Whether replacing cloud content updates an existing downloaded copy or imported playlist automatically.</td></tr>
+    <tr><td>Native device sync</td><td>The iOS listing describes an optional service for the app's playlists and My Library database. <a href="https://apps.apple.com/us/app/cloudbeats-cloud-music-player/id573192227">Official listing</a></td><td>That is not an external-file watch contract, nor an import contract for our SQLite schema.</td></tr>
+   </tbody></table>
+  </div>
+  <p class="muted">An absent public specification is not proof a feature is impossible. These findings identify what must be tested before depending on it.</p>
+  <p>If native Last.fm scrobbling works and is enabled later, its documented <code>user.getRecentTracks</code> API offers paginated timestamped scrobbles. That is an optional external feedback source, not a CloudBeats history-export API or a guarantee of past-play backfill. <span class="sources"><a href="https://www.last.fm/ja/api/show/user.getRecentTracks">Official Last.fm API</a></span></p>
+  <details><summary>Dated reports that matter for reliable imports</summary><p>A 29 April 2024 App Store report describes missing imported tracks and problems after cloud-file renames. A 23 February 2026 Nextcloud restore report describes playlists losing working file mappings when storage paths changed. These are installation-specific user reports, not verified universal current bugs. They support stabilising target names and checking actual playback after import.</p><p class="sources"><a href="https://apps.apple.com/eg/app/cloudbeats-cloud-music-player/id573192227">2024 report</a> · <a href="https://dededemio.hatenablog.jp/entry/2026/02/23/232231">2026 restore report</a></p></details>
+  <details><summary>Tags and format compatibility</summary><p>The developer's FAQ recommends ID3v2.3 with Unicode UTF-16 for garbled Japanese, Chinese and Cyrillic MP3 tags. The documented container list does not prove every codec subtype decodes. Keep unsupported or unverified formats, music videos and archives in the catalogue, but do not automatically treat them as phone-playable audio.</p><p class="sources"><a href="https://www.cloudbeatsapp.com/help">Official encoding guidance</a></p></details>
+ </section>
+
+ <section id="history">
+  <h2>History: preserve evidence, not estimates</h2>
+  <div class="grid two">
+   <article class="card"><span class="pill plan">Primary inputs</span><h3>Local history + requested export</h3><p>Reuse the existing private history cache. For backfill, Spotify documents an <strong>Extended Streaming History</strong> package covering the account lifetime, including UTC stream-end times, track identifiers and actual milliseconds played.</p><p>Import only relevant music fields into the working store. Keep source provenance and timestamp semantics; the original export remains private.</p><p class="sources"><a href="https://support.spotify.com/us/article/understanding-your-data/">Spotify's export-field documentation</a></p></article>
+   <article class="card"><span class="pill test">Optional later</span><h3>Recent-played API polling</h3><p>The recent-played endpoint returns up to <strong>50 items</strong> per request; it is not a lifelong-history backfill. Access, scopes and refresh behaviour need actual validation when implemented.</p><p><code>played_at</code> is an event timestamp. <code>duration_ms</code> is track length, not observed listening duration. Do not invent listening time from it.</p><p class="sources"><a href="https://developer.spotify.com/personal/documentation/web-api/reference/get-recently-played">Endpoint reference</a> · <a href="https://developer.spotify.com/personal">Official recent-history example and limitation</a></p></article>
+  </div>
+  <div class="banner notice" style="margin-top:18px"><strong>Keep events distinct.</strong> Overlapping API pulls should deduplicate by track ID plus UTC <code>played_at</code>, while preserving repeated plays at different times. Export stream-end timestamps and API event timestamps must not be blindly treated as identical. Mark gaps rather than filling them with invented plays.</div>
+ </section>
+
+ <section id="workflow">
+  <h2>A future private workflow</h2>
+  <p>These are proposed implementation stages for the later playlist step. Separate migration services are outside this plan's status.</p>
+  <div class="flow" aria-label="Proposed processing sequence">
+   <article><h3>Reuse the collector</h3><p>Audit the existing ingest/cache code; validate scheduling and account access. Reuse it rather than introduce a competing history source.</p></article>
+   <article><h3>Commit real events</h3><p>Normalise UTC fields, retain source provenance and deduplicate idempotently. Advance the cursor only after a successful durable commit.</p></article>
+   <article><h3>Open a closed catalogue</h3><p>Read a verified, closed SQLite snapshot of the cloud library. Match against actual available audio and stable provider identities.</p></article>
+   <article><h3>Match conservatively</h3><p>Use known IDs when available, then artist and recording title with explicit version/remix/live distinctions, durations and album context. Ambiguous matches remain candidates.</p></article>
+   <article><h3>Rank transparently</h3><p>Apply user-adjustable artist/label preferences, recency, repetition controls and diversity rules. Explain each result; do not train a model on Spotify data.</p></article>
+   <article><h3>Export in a later step</h3><p>After phone acceptance, produce a versioned export using verified target paths. Until proven otherwise, CloudBeats import/update remains an explicit phone operation.</p></article>
+  </div>
+  <div class="grid two" style="margin-top:18px">
+   <article class="card"><h3>Eligibility comes before ranking</h3><ul><li>Only verified available audio with a suitable iPhone codec.</li><li>Preserve known corruption, identity and version warnings.</li><li>Infer label preference only through a supported recording-to-catalogue match, never from artist name alone.</li><li>Keep unknown labels and close alternatives explicit.</li></ul></article>
+   <article class="card"><h3>A result must explain itself</h3><p class="rule">“Matched recording” → “artist / label preference” → “recency rule” → “available file”</p><p>Record input snapshot versions, match evidence, applied rules and rejection reasons privately. Generated recommendations, downloads and folder scans must never become fake listening events.</p></article>
+  </div>
+  <h3 style="margin-top:28px">Concrete proposed schedule</h3>
+  <p>All times below are proposals in a <strong>configurable timezone</strong>; none of these playlist-workflow timers is being installed now.</p>
+  <div class="tablebox"><table><caption class="sr-only">Proposed future systemd timers</caption><thead><tr><th>Proposed timer</th><th>Work</th><th>Required behaviour</th></tr></thead><tbody>
+   <tr><td>Every 10 minutes<br>History ingest</td><td>Check the user-owned history/cache for new events. Incremental API reads stay disabled until actual personal-app access is verified.</td><td>Use a single-instance <code>flock</code>; preserve repeat plays; commit events and cursor together.</td></tr>
+   <tr><td>Daily 05:30<br>Catalogue snapshot</td><td>Read the latest published, closed cloud-catalogue snapshot into a local staging file.</td><td>Verify schema, integrity and snapshot identity before atomic replacement. Never copy a live WAL as the catalogue.</td></tr>
+   <tr><td>Daily 05:40<br>Candidate build</td><td>Build explainable candidate selections from the committed history and a valid catalogue snapshot.</td><td>Require a valid snapshot, not merely the clock time. Preserve the last valid output when a dependency fails.</td></tr>
+  </tbody></table></div>
+  <p>Use persistent calendar timers for catch-up after downtime, bounded retries and atomic output replacement. Catch-up does not recover history that has already left an API window. Any later nightly export should be versioned and reference stable, verified Google Drive paths, <strong>only after the phone M3U tests pass</strong>; automatic refresh inside CloudBeats is not assumed.</p>
+  <div class="grid two" style="margin-top:18px">
+   <article class="card"><span class="pill plan">Configurable templates</span><h3>Two useful starting mixes</h3><ul><li><strong>60-minute artist/label discovery:</strong> available recordings connected to chosen artists/labels, with controlled novelty.</li><li><strong>90-minute revisits:</strong> previously observed music resurfaced by an explicit recency rule.</li></ul><p>Keep whole tracks; do not cut a long mix to fit. A starting diversity limit is <strong>at most two tracks by an artist per hour</strong>. Targets, limits and recency windows remain editable.</p></article>
+   <article class="card"><span class="pill plan">Initial rules, not learned preferences</span><h3>Explainable starting weights</h3><p><strong>Artist 40 · Label 30 · Style 20 · Diversity 10.</strong> These are proposed initial weights, not validated personal preferences. Use only supported label/style evidence; remove unavailable components and renormalise the known weights.</p><p>Store <strong>actually played</strong> events separately from <strong>offered</strong> candidates/exports. Being recommended or downloaded never counts as being listened to.</p></article>
+  </div>
+  <div class="banner" style="margin-top:18px"><strong>Future automation health:</strong> use a stable OTel service identity, sample every third routine API call and record every failure. Export aggregate local health metrics and surface authentication, quota, stale-input and job failures in the automation snapshot / Morning Digest. Keep private history and credentials out of metric labels.</div>
+  <p>The design does not require Spotify recommendations or audio-feature endpoints. It does not write Spotify playlists or download Spotify music. Optional future API ingestion should use ordinary OAuth refresh and bounded retries, with rate-limit handling; no account action was performed for this report. <span class="sources"><a href="https://developer.spotify.com/personal/documentation/web-api/concepts/refresh-tokens">Refresh-token documentation</a> · <a href="https://developer.spotify.com/personal/documentation/web-api/concepts/rate-limits-personal">Rate-limit documentation</a></span></p>
+  <details><summary>Short policy and scope note</summary><p>This is a personal, private catalogue-engineering plan based primarily on user-owned local data and a requested personal export. No AI training or submission of Spotify history to an AI service is part of it. The separately published business Developer Policy currently shows a future effective date and contains additional analysis/profiling restrictions; that does not establish its applicability to a particular personal app. Check the actual access tier and applicable rules when optional API ingestion is implemented.</p><p class="sources"><a href="https://developer.spotify.com/business/documentation/policy">Published business policy</a></p></details>
+ </section>
+
+ <section id="phone">
+  <h2>Phone acceptance checklist for the later step</h2>
+  <ol class="checks">
+   <li><strong>Account and app</strong>Confirm the installed iOS variant, cloud account, visible root and relevant format/offline entitlements.</li>
+   <li><strong>Scan first</strong>Scan a small stable folder, keep the app active, and inspect Unicode artist/album names.</li>
+   <li><strong>Resolve actual paths</strong>Import a small UTF-8 M3U through the installed app's import route. Check every entry and its order; test relative addressing separately.</li>
+   <li><strong>Play, not merely list</strong>Stream the tracks, seek, lock the screen and check background playback. A visible playlist is not proof the entries resolve.</li>
+   <li><strong>Test an external update</strong>Change a test export after import. Try refresh, rescan and explicit reimport separately; document which action actually updates the native playlist.</li>
+   <li><strong>Test offline behaviour</strong>Download a small selection, disconnect, play it, then check what happens after a cloud-file change.</li>
+   <li><strong>Inspect Shortcuts</strong>Verify the available playback actions. Do not assume an undocumented import, rescan or history action exists.</li>
+   <li><strong>Optional feedback</strong>If native Last.fm is present and the user enables it, verify a real timestamped scrobble. Do not assume past plays are backfilled.</li>
+   <li><strong>Validate the future job</strong>Repeat an ingest without duplicate events, simulate interrupted writes and rate limiting, and verify an unavailable file cannot be selected.</li>
+  </ol>
+  <p class="muted">These are acceptance criteria, not completed tests. Migration and catalogue verification can proceed independently of them.</p>
+ </section>
+
+ <section id="sources" class="sources">
+  <h2>Source notes</h2>
+  <p>Research checked 23 December 2026. Official product documentation is separated above from dated developer replies and user reports; historical statements are labelled with their dates. No collection names, account identifiers, host addresses, private paths or listening-history statistics are included in this public report.</p>
+  <ul>
+   <li><a href="https://apps.apple.com/us/app/cloudbeats-cloud-music-player/id573192227">CloudBeats iOS product listing and release history</a></li>
+   <li><a href="https://www.cloudbeatsapp.com/help">CloudBeats official help</a></li>
+   <li><a href="https://apps.apple.com/pl/app/cloudbeats-cloud-music-player/id573192227">Developer import instruction and Siri release notes</a></li>
+   <li><a href="https://apps.apple.com/pl/app/cloudbeats-offline-music/id681144772?platform=ipad&amp;see-all=reviews">Historical developer Last.fm statement</a></li>
+   <li><a href="https://dededemio.hatenablog.jp/entry/2022/01/02/082013">Independent 2022 iOS/Nextcloud import test</a></li>
+   <li><a href="https://apps.apple.com/eg/app/cloudbeats-cloud-music-player/id573192227">Dated 2024 import/rename user report</a></li>
+   <li><a href="https://dededemio.hatenablog.jp/entry/2026/02/23/232231">Independent 2026 backup/path report</a></li>
+   <li><a href="https://www.reddit.com/r/lastfm/comments/1k49w6e/scrobbling_via_cloudbeats_ios/">Unresolved current-scrobbling user discussion</a></li>
+   <li><a href="https://developer.spotify.com/personal/documentation/web-api/reference/get-recently-played">Spotify recent-played reference</a> and <a href="https://support.spotify.com/us/article/understanding-your-data/">personal export fields</a></li>
+  </ul>
+ </section>
+ <footer>Research and playlist-workflow design only. No playlists generated or Spotify account actions performed for this report; phone capabilities are not claimed as tested. Migration services are a separate workstream. Collection data and operational details belong in the private handoff.</footer>
+</main>
+</body>
+</html>
