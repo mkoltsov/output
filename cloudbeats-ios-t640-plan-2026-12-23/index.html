@@ -115,6 +115,12 @@
    <li><a href="https://developer.spotify.com/personal/documentation/web-api/reference/get-recently-played">Spotify recent-played reference</a> and <a href="https://support.spotify.com/us/article/understanding-your-data/">personal export fields</a></li>
   </ul>
  </section>
+ <section id="history-eligibility">
+  <h2>History eligibility before ranking</h2>
+  <p>Future history-based planning should distinguish stored events from track metadata records and exclude zero-play records from preference denominators. Stored events do not establish played seconds or completion.</p>
+  <p>Exact normalized artist/recording names establish name links, not confirmed recordings, editions or artist identities across services. Preserve remix, live and edit distinctions in both source tags and provider disambiguation; a shorter canonical title must not erase that context. Retain ambiguous names for review. Artist-name affinity is inferred unless identifiers have been mapped.</p>
+  <p>Where exact replay coverage is limited, artist-affinity/discovery can be a planning starting point. Apply label features only when supported local catalogue context exists and renormalize over available supported features. This method does not generate playlists, recommendations, timers or API changes.</p>
+ </section>
  <footer>Research and playlist-workflow design only. No playlists generated or Spotify account actions performed for this report; phone capabilities are not claimed as tested. Migration services are a separate workstream. Collection data and operational details belong in the private handoff.</footer>
 </main>
 </body>
