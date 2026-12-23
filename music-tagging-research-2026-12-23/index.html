@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'nonce-musicresearch20261223'; img-src 'none'; connect-src 'none'; base-uri 'none'; object-src 'none'">
+<title>Tagging music from artist and recording names: research and web examples</title>
+<style>
+body{font:17px/1.6 system-ui,sans-serif;color:#17263b;background:#f4f6fa;margin:0}main{max-width:1120px;margin:auto;padding:30px 22px}h1{font-size:2.1rem;line-height:1.2}h2{font-size:1.45rem}h3{font-size:1.15rem}section,.card{background:white;border:1px solid #dbe2eb;border-radius:12px;padding:22px;margin:18px 0}p{max-width:92ch}a{color:#174e9c}code,pre{font:0.9em ui-monospace,monospace;background:#edf1f7}code{padding:2px 4px}pre{padding:16px;overflow:auto;border-radius:8px}.small,small{color:#52647e;font-size:.9rem}.lead{font-size:1.12rem}.badge{font-size:.8rem;background:#e8eef8;padding:4px 8px;border-radius:5px;display:inline-block}.scroll{overflow:auto}table{width:100%;border-collapse:collapse;font-size:.94rem}td,th{padding:12px;vertical-align:top;border-bottom:1px solid #dbe2eb;text-align:left}th{background:#edf1f7}button,input{font:inherit;padding:8px 12px;margin:4px;border:1px solid #bdcadb;border-radius:5px;background:white}button{cursor:pointer}button.active{background:#174e9c;color:white}input{width:min(95%,600px)}.flow{display:flex;gap:8px;flex-wrap:wrap}.flow span{padding:10px;background:#edf2f9;border-radius:6px}.note{border-left:5px solid #7c95bc;padding-left:15px}li{margin:7px 0}[hidden]{display:none!important}nav a{margin-right:15px}footer{padding:18px 0;color:#52647e}
+</style>
+</head>
+<body><main>
+<h1>Tagging music from artist and recording names</h1>
+<p class="lead"><strong>Artist + title is a useful starting point.</strong> Recover the recording identity, then choose the release context used for album, label and date. Exact physical-pressing proof is a separate question.</p>
+<p class="small">Research checked 23 December 2026. Examples below come from public documentation, public database queries and identifiable web demonstrations. No private music names, audio, credentials or fingerprints are included.</p>
+<nav><a href="#examples">Worked web examples</a><a href="#tools">Tool comparison</a><a href="#workflow">Recommended workflow</a><a href="#year">Year and label policy</a><a href="#pilot">Evaluation plan</a></nav>
+
+<section>
+<h2>Recommendation</h2>
+<p>Use <strong>beets with MusicBrainz and Discogs</strong> for a repeatable catalog and matching pipeline, and <strong>MusicBrainz Picard</strong> for visual review. Treat loose tracks separately from complete albums. Add Chromaprint/AcoustID for files that text matching cannot identify. These workflows are documented in the <a href="https://docs.beets.io/en/latest/guides/tagger.html">beets guide</a>, <a href="https://docs.beets.io/en/latest/plugins/discogs.html">Discogs plugin</a> and <a href="https://picard-docs.musicbrainz.org/en/latest/usage/retrieve_lookup.html">Picard lookup guide</a>.</p>
+<p><strong>OneTagger is a particularly relevant DJ-track example:</strong> its documented inputs are artist/title tags, filenames or playlists, with several electronic-music stores as sources. Its old release and current provider/version complaints call for a pilot before relying on it. Product capabilities are documented; performance on another collection has not been measured here. <a href="https://onetagger.github.io/">Project workflow</a> · <a href="https://github.com/Marekkon5/onetagger/releases/">Release history</a> · <a href="https://github.com/Marekkon5/onetagger/issues/518">Beatport failure report</a> · <a href="https://github.com/Marekkon5/onetagger/issues/529">Mix-version confusion report</a></p>
+<div class="flow" aria-label="Matching stages"><span>Parse artist/title</span><span>Find recording candidates</span><span>Compare versions and duration</span><span>Use album/catalog evidence</span><span>Select release metadata</span><span>Preview tags and names</span></div>
+</section>
+
+<section id="examples">
+<h2>Concrete examples on the web</h2>
+<p>These are demonstrations and reproducible searches, with their evidence type identified. Historical vendor benchmarks are not forecasts of current accuracy.</p>
+<div id="filters"><button class="active" data-filter="all">All examples</button><button data-filter="text">Artist/title and filenames</button><button data-filter="album">Album matching</button><button data-filter="audio">Fingerprints</button><button data-filter="pitfall">Failure cases</button></div>
+<input id="search" aria-label="Search examples" placeholder="Find an artist, tool or problem">
+<p id="status" class="small"></p>
+
+<article class="card example" data-tags="text pitfall">
+<span class="badge">Official project workflow + historical developer benchmark</span>
+<h3>1. OneTagger: artist and title as the input</h3>
+<p>The project explicitly offers automatic enrichment from artist/title tags or filenames, including Beatport, Traxsource, Juno Download, Discogs and MusicBrainz. It provides source ordering and a choice of filling empty fields or overwriting them. Fedora is among its listed Linux platforms. <a href="https://onetagger.github.io/">Official Auto Tag walkthrough and tutorials</a></p>
+<p>Its linked before/after sheet reports <strong>7,177 correct identifications from 7,605 tracks</strong>, with 127 false identifications, in tests dated 2021. This is a developer-published historical example, not an independent or current benchmark. <a href="https://docs.google.com/spreadsheets/d/118TPnCv6jy9AZ-cv1kxlxyI1EoNzcJ11L7wbQtfB368/edit?usp=sharing">Public before/after results</a></p>
+<p class="note">The latest listed release is 1.7.0 from 2023. Open 2026 reports describe provider failures and confusion between club and dub versions. Verify the providers and version matching in a small trial. <a href="https://github.com/Marekkon5/onetagger/releases/">Releases</a> · <a href="https://github.com/Marekkon5/onetagger/issues/518">Provider report</a> · <a href="https://github.com/Marekkon5/onetagger/issues/529">Version report</a></p>
+</article>
+
+<article class="card example" data-tags="text">
+<span class="badge">Official filename-pattern example</span>
+<h3>2. Picard: turn a filename into searchable metadata</h3>
+<p>For an illustrative file named <code>Artist - Recording Name.mp3</code>, choose Tools → Tags From File Names and use <code>%artist% - %title%</code>. Preview extracts the fields; saving the files is a separate operation. The same tool supports parent-folder patterns and underscore-to-space conversion. <a href="https://picard-docs.musicbrainz.org/en/latest/usage/tags_from_file_names.html">Official patterns and Preview documentation</a></p>
+<p>For a coherent album, follow Cluster → Lookup, then inspect the assignments and other album versions. <a href="https://picard-docs.musicbrainz.org/en/latest/usage/retrieve_lookup.html">Official album lookup walkthrough</a></p>
+</article>
+
+<article class="card example" data-tags="album text pitfall">
+<span class="badge">Official worked CLI examples</span>
+<h3>3. beets: Ladytron and Beirut</h3>
+<p>The autotagger guide shows <strong>Ladytron — Witching Hour</strong> at 98.4% similarity, with a preview of proposed title corrections. Its <strong>Beirut — Lon Gisland</strong> example scores 94.4% and includes a proposed version-title change that merits review. The importer exposes additional candidates, manual search and direct database IDs. <a href="https://docs.beets.io/en/latest/guides/tagger.html">Read the worked examples</a></p>
+<p>This demonstrates fuzzy candidate matching and inspectable changes. A similarity score does not replace checking the actual mix or version.</p>
+</article>
+
+<article class="card example" data-tags="album audio pitfall">
+<span class="badge">Official MetaBrainz video; chapter description checked</span>
+<h3>4. Picard: a complete visual demonstration</h3>
+<p>The MetaBrainz demonstration covers good-tag lookup from <strong>00:59</strong>, poor/no-tag processing from <strong>04:15</strong>, fingerprint scanning at <strong>04:37</strong>, and an incorrect-match example at <strong>06:20</strong>. The indexed chapter description was verified; video playback was not tested during this research.</p>
+<p><a href="https://www.youtube.com/watch?v=zMAc-UyO0NA&amp;t=59s">Good-tag example</a> · <a href="https://www.youtube.com/watch?v=zMAc-UyO0NA&amp;t=255s">Poor/no-tag example</a> · <a href="https://www.youtube.com/watch?v=zMAc-UyO0NA&amp;t=380s">Wrong-match example</a></p>
+</article>
+
+<article class="card example" data-tags="text pitfall">
+<span class="badge">Public API query observed during research</span>
+<h3>5. Massive Attack / Teardrop: why the first text result is insufficient</h3>
+<p>An exact artist/title MusicBrainz search returned <strong>108 recording candidates</strong>. Its first five all scored 100, yet included different durations and a live version. A fuzzy search can recover a misspelled title, but still needs version and duration evidence.</p>
+<pre>recording:"Teardrop" AND artist:"Massive Attack"
+recording:teardrp~1 AND artist:"Massive Attack"</pre>
+<p><a href="https://musicbrainz.org/ws/2/recording/?query=recording%3A%22Teardrop%22%20AND%20artist%3A%22Massive%20Attack%22&amp;fmt=json&amp;limit=5">Reproduce the exact query</a> · <a href="https://musicbrainz.org/doc/MusicBrainz_API/Search">MusicBrainz search syntax</a> · <a href="https://lucene.apache.org/core/7_7_2/queryparser/classic/package-summary.html#Fuzzy_Searches">Lucene fuzzy-search syntax</a></p>
+<p class="small">These are database observations, not a fixed test fixture. Responses can change, and temporary HTTP 503 responses were also encountered during cross-checks.</p>
+</article>
+
+<article class="card example" data-tags="audio pitfall album">
+<span class="badge">Official fingerprint example + public release API</span>
+<h3>6. M83: identify the recording, then select a release</h3>
+<p>The official AcoustID examples link to <strong>Lower Your Eyelids to Die With the Sun</strong>, recording ID <code>cd2e7c47-16f5-46c6-a37c-a1eb7bf599ff</code>. The documented public track-ID lookup returned score 1.0 in the metadata check; no audio fingerprint was generated or submitted. The page separately provides a fingerprint-based example. <a href="https://acoustid.org/webservice">Official AcoustID examples</a></p>
+<p>That recording appeared on 12 releases in the checked MusicBrainz response. Examples include a French 2005 issue on Gooom, a Japanese 2005 issue on EMI, and a US 2014 reissue on Mute. The recording match alone cannot choose which release supplied an unknown file. <a href="https://musicbrainz.org/ws/2/release?recording=cd2e7c47-16f5-46c6-a37c-a1eb7bf599ff&amp;inc=labels%2Brelease-groups&amp;fmt=json&amp;limit=100">Release dates and actual label-info entries</a></p>
+<p>A practical catalog can use a documented original-release policy while separately storing the selected release and leaving the file's precise source edition unproven.</p>
+</article>
+
+<article class="card example" data-tags="album audio">
+<span class="badge">Vendor-published worked examples</span>
+<h3>7. SongKong: stripped metadata and a combined release</h3>
+<p>The vendor documents identifying <strong>Arctic Monkeys — AM</strong> after removing useful tags and filenames, using fingerprints plus album context. A second case resolves <strong>The Blue Aeroplanes — Tolerance / Bop Art</strong> as the combined release, instead of scattering its tracks between the earlier albums. These are vendor examples; this research did not benchmark the product.</p>
+<p><a href="https://www.jthink.net/songkong/en/fixsongs_example_details.jsp">Read both worked examples and proposed changes</a></p>
+</article>
+
+<article class="card example" data-tags="text album pitfall">
+<span class="badge">Real-user problem and documented remedy</span>
+<h3>8. A two-disc techno release: filename parsing can lose disc identity</h3>
+<p>A 2026 Picard support discussion shows a disc-number parsing problem and a remedy using explicit filename fields with Preview. The important lesson is to retain disc and track identifiers when normalizing names.</p>
+<pre>%discnumber% - %tracknumber% - %artist% - %title%</pre>
+<p><a href="https://community.metabrainz.org/t/first-digit-being-removed-on-load-selected-files-losing-disc-numbers-from-tracks/814019">The original support discussion</a></p>
+</article>
+</section>
+
+<section id="tools">
+<h2>Which tool fits which work?</h2>
+<div class="scroll"><table><thead><tr><th>Tool / source</th><th>Best use</th><th>Important qualification</th></tr></thead><tbody>
+<tr><td><a href="https://docs.beets.io/en/latest/guides/tagger.html">beets</a></td><td>Repeatable catalog, album matching, loose-track mode, inspectable proposals.</td><td>Choose singleton mode for loose tracks; preserve album groups for real albums.</td></tr>
+<tr><td><a href="https://docs.beets.io/en/latest/plugins/discogs.html">beets Discogs plugin</a></td><td>Discogs release/track candidates, labels and catalog evidence.</td><td>Official docs support singleton import, but a selected release may populate an album for a lone track. Keep that selection explicit.</td></tr>
+<tr><td><a href="https://picard-docs.musicbrainz.org/en/latest/usage/retrieve_lookup.html">MusicBrainz Picard</a></td><td>Visual album grouping, alternate-release review and filename extraction.</td><td>Text Lookup and fingerprint Scan are different operations. Review matching tracks before Save.</td></tr>
+<tr><td><a href="https://onetagger.github.io/">OneTagger</a></td><td>DJ singles with artist/title metadata and multiple store sources.</td><td>Historical benchmark; current provider connectivity and version accuracy need a pilot.</td></tr>
+<tr><td><a href="https://docs.mp3tag.de/tag-sources/import/">Mp3tag</a></td><td>Manual release selection and track-to-file mapping from online sources.</td><td>Its documented workflow is review oriented; match files to titles/lengths before confirming.</td></tr>
+<tr><td><a href="https://www.jthink.net/songkong/en/fixsongs_example_details.jsp">SongKong examples</a></td><td>Album-level identification examples, incomplete sets and combined releases.</td><td>Vendor demonstrations establish workflow, not independent accuracy for another library.</td></tr>
+<tr><td><a href="https://labs.api.listenbrainz.org/recording-search">ListenBrainz recording search</a></td><td>A direct public demonstration of fuzzy artist + recording-name candidate search; its example is Portishead / Strangers.</td><td>A candidate-search API/page, not a tag writer or release-origin proof.</td></tr>
+</tbody></table></div>
+</section>
+
+<section id="workflow">
+<h2>A matching workflow that can recover useful tags</h2>
+<ol>
+<li><strong>Parse the evidence first.</strong> Extract artist, recording title, album/EP, track/disc positions, year hints and catalog numbers from tags, filenames and useful sidecars. Keep the original strings and provenance.</li>
+<li><strong>Generate bounded search variants.</strong> Normalize Unicode, whitespace, underscores and harmless punctuation; use verified artist aliases/ANVs. Preserve meaningful remix, dub, live and edit identities. Discogs specifically documents generic store-added “Original Mix” / “Original” suffixes, supporting a narrowly scoped lookup alias. <a href="https://support.discogs.com/hc/en-us/articles/360005055373-Database-Guidelines-12-Tracklisting">Tracklisting §12.4.3</a></li>
+<li><strong>Use the right search unit.</strong> For a song pair, find recording candidates. For an album/EP pair, search releases and compare the whole local tracklist. Search catalog numbers directly where available. A shared folder is weak evidence when it contains broadcasts or loose singles.</li>
+<li><strong>Rank with corroboration.</strong> Use title/version, artist IDs/credits, duration, catalog/barcode and one-to-one tracklist coverage. For compilations compare the artist of each track; retain disc structure. Search scores are candidate-ranking signals.</li>
+<li><strong>Select release context explicitly.</strong> Existing album/catalog evidence comes first. Otherwise use a stated original-release preference and retain competing plausible releases for review. Accept artist/title independently of label/date when appropriate.</li>
+<li><strong>Use actual metadata roles.</strong> A release's label is an imprint/brand, distinct from its distributor, publisher or manufacturer. Read the full release's label entries and preserve genuine co-labels. <a href="https://support.discogs.com/hc/en-us/articles/360005006614-Database-Guidelines-4-Label-Catalog-Number">Discogs label/company rules</a></li>
+<li><strong>Fingerprint unresolved music selectively.</strong> Chromaprint/AcoustID can recover recording candidates when text is absent or wrong. The beets <code>chroma</code> workflow also requires its <code>musicbrainz</code> plugin for candidate resolution. A whole DJ mix needs its own identity; identifying a component song does not tag the entire programme. <a href="https://docs.beets.io/en/latest/plugins/chroma.html">beets fingerprint workflow</a> · <a href="https://picard-docs.musicbrainz.org/en/latest/tutorials/acoustid.html">Picard fingerprint explanation</a></li>
+</ol>
+<p class="note">Fetching only two release details while demanding agreement from every edition creates an avoidable acceptance dead end. Selecting a well-supported catalog release is a normal tagging decision; it should not be described as proving the physical pressing that supplied an unknown file.</p>
+</section>
+
+<section id="year">
+<h2>Use separate year and label fields</h2>
+<p>Picard distinguishes <code>date</code>, the selected release's date, from <code>originaldate</code>/<code>originalyear</code>, which normally describe the earliest release in the release group. Its recording-first-release variable is different again and can vary between tracks on one album. <a href="https://picard-docs.musicbrainz.org/en/latest/variables/tags_basic.html">Official field definitions</a></p>
+<p>For an album folder named <code>[year][label] Artist - Release Name</code>, a reasonable policy is the album's original-release year plus the label(s) of the selected, documented release. Preserve edition year separately. For a lone recording, its earliest-known release year is a different fallback and should be identified as such. Do not split an album across folders by substituting each song's individual first-release year.</p>
+<p>A Discogs master groups related editions, but its representative key release is not guaranteed to be the earliest one. Determine an original date from actual release evidence. <a href="https://support.discogs.com/hc/en-us/articles/360005055493-Database-Guidelines-16-Master-Release">Master-release rules</a> · <a href="https://support.discogs.com/hc/en-us/articles/360005055093-Database-Guidelines-8-Release-Date">Release-date rules</a></p>
+<p>Broadcasts and unreleased productions may genuinely have no commercial record label. Retain the programme/date or production identity and a separate recording type; do not borrow a component song's label or invent a label to fill a folder field.</p>
+</section>
+
+<section>
+<h2>Documented commands for a future trial</h2>
+<p>These are illustrative examples, not commands executed on a music collection. Use a separate beets configuration/database. The first command proposes singleton matches without copying, moving or writing media tags; accepting an item can still update the beets catalog database.</p>
+<pre>BEETSDIR="/example/beets-review-state" beet --plugins=musicbrainz,fromfilename import -C -M -W -t -s "/example/Artist - Title.mp3"
+
+# Several existing album groups mixed into one directory:
+BEETSDIR="/example/beets-review-state" beet --plugins=musicbrainz,fromfilename import -C -M -W -t --group-albums "/example/music"</pre>
+<p><code>-s</code> selects individual tracks; <code>-t</code> requests confirmation. <code>--pretend</code> lists importable files rather than previewing match decisions; <code>-p</code> means resume. The FromFilename plugin is particularly useful for missing title metadata, and does not automatically fix every existing bad tag. <a href="https://docs.beets.io/en/latest/reference/cli.html">CLI flags</a> · <a href="https://docs.beets.io/en/latest/plugins/fromfilename.html">Filename inference</a></p>
+<p>For optional fingerprint identification, generate locally using the documented <code>fpcalc</code> options, then perform an AcoustID lookup with an application key. The lookup requires the whole-file duration even if only an initial segment was fingerprinted. <a href="https://github.com/acoustid/chromaprint/blob/master/src/cmd/fpcalc.cpp">CLI implementation</a></p>
+<pre>fpcalc -json -length 120 -- "/example/unknown.flac"</pre>
+<p><strong>Near-term API change:</strong> AcoustID's current documentation says user API keys become required for lookups on <strong>1 January 2027</strong>. New integrations should support its key headers, service backoff and user connection flow. Verify the chosen client's support before unattended use. <a href="https://acoustid.org/webservice">Current API requirements</a></p>
+</section>
+
+<section id="pilot">
+<h2>How to evaluate a replacement matching pass</h2>
+<p>Use a small, representative pilot containing intact albums, loose singles, remix variants, non-Latin names, damaged filenames and dated mixes. Establish reference answers for this sample rather than treating an API score as ground truth.</p>
+<ul>
+<li>Measure coverage separately for artist, recording title, album, original year, selected-release year and label.</li>
+<li>Check false version matches, wrongly split compilations and accidentally merged episodes.</li>
+<li>Save provider URLs/IDs, the selected release, alternatives and the basis for every year/label.</li>
+<li>Show a preview of proposed tag and folder changes before applying them.</li>
+</ul>
+<p>This research supports a better matching design. It does not establish a new accuracy percentage for any particular collection, and no tagging tools were installed or run on private music for these examples.</p>
+</section>
+
+<footer>Public research only. References are linked beside the claims they support. MusicBrainz/Discogs data and software integrations can change; the observed API examples are dated snapshots. This page contains no collection filenames, private paths, account credentials or audio.</footer>
+<script nonce="musicresearch20261223">
+const cards=[...document.querySelectorAll('.example')];let selected='all';const search=document.getElementById('search');function refresh(){const q=search.value.trim().toLocaleLowerCase();let count=0;for(const card of cards){const show=(selected==='all'||card.dataset.tags.split(' ').includes(selected))&&(!q||card.textContent.toLocaleLowerCase().includes(q));card.hidden=!show;if(show)count++;}document.getElementById('status').textContent=count+' of '+cards.length+' examples shown';}for(const button of document.querySelectorAll('#filters button'))button.onclick=()=>{selected=button.dataset.filter;for(const b of document.querySelectorAll('#filters button'))b.classList.toggle('active',b===button);refresh();};search.addEventListener('input',refresh);refresh();
+</script>
+</main></body></html>
