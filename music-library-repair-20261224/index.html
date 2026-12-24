@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Library repair, daily mixes, and measured model comparisons</title>
+<style>
+:root{color-scheme:light dark;--bg:#10151c;--panel:#19222e;--text:#edf3fb;--muted:#b6c3d3;--line:#334458;--blue:#86baff;--green:#83d7b0;--amber:#ffd48b}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.65 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}main{max-width:1100px;margin:auto;padding:42px 24px 72px}h1{font-size:clamp(2rem,5vw,3.3rem);line-height:1.15;letter-spacing:-.035em;max-width:900px;margin:18px 0}h2{font-size:1.65rem;line-height:1.3;margin:0 0 14px}h3{font-size:1.12rem;line-height:1.4;margin:0 0 10px}p{margin:0 0 16px}.lead{font-size:1.14rem;max-width:850px;color:var(--muted)}a{color:var(--blue);text-underline-offset:3px}a:hover{text-decoration-thickness:2px}.badge{display:inline-block;padding:5px 12px;border:1px solid var(--amber);border-radius:30px;color:var(--amber);font-weight:650;font-size:.88rem}.notice{border-left:4px solid var(--amber);padding:18px 20px;background:#29251e;margin:28px 0}.muted,small,.note{color:var(--muted)}section{margin-top:44px}.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:20px 0}.card,.box{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px}.card strong{font-size:1.85rem;line-height:1.2;display:block;margin-bottom:8px}.card span{color:var(--muted);font-size:.93rem}.two{display:grid;grid-template-columns:1fr 1fr;gap:18px}.table-wrap{overflow:auto;border:1px solid var(--line);border-radius:12px;margin:20px 0}table{width:100%;border-collapse:collapse;min-width:610px;background:var(--panel)}caption{text-align:left;padding:14px 18px;font-weight:650}th,td{padding:13px 18px;text-align:left;vertical-align:top;border-top:1px solid var(--line)}th{color:var(--muted);font-size:.92rem}td:first-child{font-weight:600}ul{margin:12px 0 0;padding-left:22px}li{margin:8px 0}.pending{color:var(--amber);font-weight:650}.verified{color:var(--green);font-weight:650}.bar-row{display:grid;grid-template-columns:135px 1fr 90px;align-items:center;gap:12px;margin:18px 0}.bar-track{height:20px;background:#293649;border-radius:6px;overflow:hidden}.bar{height:100%;background:var(--blue)}.bar.slower{background:var(--amber)}.number{font-variant-numeric:tabular-nums}.foot{margin-top:48px;padding-top:22px;border-top:1px solid var(--line);font-size:.93rem;color:var(--muted)}@media(max-width:760px){main{padding:28px 17px 48px}.cards{grid-template-columns:1fr 1fr}.two{grid-template-columns:1fr}.bar-row{grid-template-columns:100px 1fr 76px;font-size:.9rem}.card{padding:16px}}
+</style>
+</head>
+<body><main>
+<header>
+<span class="badge">LIBRARY COMPLETE · DAILY MIX TEST IN PROGRESS</span>
+<h1>Library repair, daily mixes, and measured model comparisons</h1>
+<p class="lead">The library grouping repair and catalogue update are complete and independently verified. The daily mix system is still undergoing its full production test. Separate CPU model benchmarks have completed without changing production models.</p>
+</header>
+<div class="notice"><strong>Progress report: separate completion states</strong><br>Library and catalogue: verified complete. Daily mixes: three of ten outputs published after technical QA and upload verification; the full test remains pending. Model comparison: complete, with no production model replacement.</div>
+<section>
+<h2>Library grouping repair</h2>
+<p>The repair restores coherent albums, numbered sets, and curated collections before applying individual recording metadata. Explicit source label collections retain their child releases. A collection name does not assert that every recording has that record label.</p>
+<div class="cards">
+<div class="card"><strong class="number">7,882</strong><span>catalogued files in the verification scope</span></div>
+<div class="card"><strong class="number">167</strong><span>logical groups verified after repair</span></div>
+<div class="card"><strong class="number">5</strong><span>source-proven label collection containers</span></div>
+<div class="card"><strong class="number">48</strong><span>existing release identities preserved</span></div>
+</div>
+<p>The completed repair verified <strong>1,157 group members</strong> and <strong>1,084 physical path changes</strong>; <strong>6,725 other files</strong> remained unchanged. All <strong>7,882 files</strong>, totalling <strong>140.64 GB</strong>, retained their native identities, sizes, and whole-file MD5 hashes. All 1,157 planned records also passed native API SHA-256 checks. <strong>579 empty old folders</strong> were quarantined; no files were copied or deleted by this grouping repair.</p><p>The updated catalogue passed closed-database checks, native upload verification, and a download round trip. Independent joins confirmed every file path, identity, size, group membership, and protected metadata table.</p>
+<div class="table-wrap"><table>
+<caption>Before and after: the same counting rule</caption>
+<thead><tr><th>Measure</th><th>Verified baseline</th><th>Final result</th></tr></thead>
+<tbody>
+<tr><td>Qualifying source audio files</td><td class="number">5,930</td><td class="number verified">5,930</td></tr>
+<tr><td>Audio-containing logical release folders</td><td class="number">1,628</td><td class="number verified">1,231</td></tr>
+<tr><td>Release folders containing one audio file</td><td class="number">759</td><td class="number verified">336</td></tr>
+</tbody></table></div>
+<p class="note">Counts include successfully probed audio in the audio branch and exclude derived mix outputs. Folders are counted by their catalogue release folder, consistently before and after. One audio file can contain a continuous mix, so the last row is not an error rate.</p>
+<div class="two">
+<div class="box"><h3>Verified grouping safeguards</h3><p>Every selected file has one physical home. Content, source identities, and current basenames remain preserved, apart from one explicitly reviewed restoration of an original basename. Different byte variants remain separate. Generic catchall folders do not pull unrelated recordings into a collection.</p></div>
+<div class="box"><h3>Existing reference check</h3><p>The final audit checked <strong>1,365 existing relative references</strong> against actual destination paths using Unicode NFC normalization and case-insensitive Windows-style comparison. It found <strong>222 restored references</strong> and <strong>zero newly broken references</strong>. <strong>39 historical missing references</strong> and <strong>3 historical wrong-byte references</strong> remain. Raw playlists were not rewritten; this comparison does not establish playlist playback on a case-sensitive Linux player.</p></div>
+</div>
+<p class="verified" style="margin-top:18px">Library status: native grouping, catalogue upload and round trip, independent final audit, and mounted-directory checks complete.</p>
+</section>
+<section>
+<h2>Daily mix implementation</h2>
+<p>The target is <strong>five genre profiles × two planners</strong>, producing <strong>ten one-hour outputs per batch</strong>. Planner A uses measured audio features and deterministic sequencing rules. Planner B uses an actual Codex runtime to choose tracks, order, cues, and transitions. Both use the same rendering and independent technical QA.</p>
+<div class="cards">
+<div class="card"><strong class="number">10</strong><span>intended outputs in the full test batch</span></div>
+<div class="card"><strong class="number">3</strong><span>outputs published after independent QA and upload verification</span></div>
+<div class="card"><strong class="number">60 min</strong><span>required decoded duration per output</span></div>
+<div class="card"><strong class="number">0</strong><span>errors or warnings in those three accepted QA results</span></div>
+</div>
+<p>Three outputs have been published, including an independently verified recovery of one planner B result. Their decoded frame counts, stereo sample rate, output hashes, native upload hashes, and download round trips agree. Recovery preserved the original failure evidence and required the actual render and QA process evidence. The remaining batch is in progress; the final closed automation catalogue is also pending.</p>
+<p>Publication is gated on exact duration and frame count, source bounds, measured cue coverage, loudness, true peak, transition checks, and a verified upload. A rejected analysis candidate is not counted as a completed output. Passing technical QA does not constitute human musical review.</p>
+<p class="pending">Full ten-output test status: in progress. Seven outputs and the final automation catalogue remain pending verification.</p>
+</section>
+<section>
+<h2>Newer classifier: measured on identical input</h2>
+<p>Five existing-library excerpts, each <strong>30 seconds</strong>, were passed to the existing EffNet400 pipeline and the newer MAEST519 pipeline. Both ran under a <strong>one-CPU quota</strong>, sequentially, with no GPU. Other system work may affect wall-clock timing.</p>
+<div class="box">
+<h3>Total inference time for five excerpts</h3>
+<div class="bar-row"><span>EffNet400</span><div class="bar-track"><div class="bar" style="width:20.54%"></div></div><strong class="number">24.85 s</strong></div>
+<div class="bar-row"><span>MAEST519</span><div class="bar-track"><div class="bar slower" style="width:100%"></div></div><strong class="number">120.95 s</strong></div>
+<p><strong>MAEST519 took 4.867× the inference time</strong> on this sample.</p>
+</div>
+<div class="table-wrap"><table>
+<thead><tr><th>Pipeline</th><th>Median per excerpt</th><th>Peak process memory</th><th>Inference failures</th></tr></thead>
+<tbody><tr><td>EffNet400</td><td class="number">5.14 s</td><td class="number">0.73 GB</td><td class="number">0 / 5</td></tr><tr><td>MAEST519</td><td class="number">22.33 s</td><td class="number">1.29 GB</td><td class="number">0 / 5</td></tr></tbody>
+</table></div>
+<p class="note"><strong>This is a small, unlabelled performance sample, not an accuracy benchmark.</strong> Different training data, class sets, and calibration mean prediction scores and admission thresholds are not interchangeable. Some predictions changed; that does not establish which is correct. The benchmark did not change production models.</p>
+<p>The official MAEST update expands the taxonomy from 400 to 519 styles and uses an extended training set described as four million tracks. Its model metadata is dated 2025. The published MTG weight terms are CC BY-NC-SA 4.0. <a href="https://essentia.upf.edu/models.html#maest" target="_blank" rel="noopener noreferrer">Official models, documentation, and licensing</a>.</p>
+<p><strong>Practical decision:</strong> retain fast screening for now. A newer classifier can be evaluated on uncertain cases, with labelled validation and fresh calibration before changing selection rules.</p>
+</section>
+<section>
+<h2>Beat continuity and structure are different problems</h2>
+<p>The candidate CASM decoder was also tested on five excerpts using identical activations from the existing BeatThis backbone. Its decoding step took <strong>0.015–0.035 seconds per excerpt</strong>; neural activation extraction remained the larger cost. One excerpt produced a materially different, more regular event sequence. Without annotated beats, this does not prove greater correctness.</p>
+<p>CASM is a beat/downbeat postprocessor. It does not predict song sections and does not remove the structure-analysis bottleneck. It is a practical candidate for a separate full-source failure-case evaluation with the existing transition QA unchanged. <a href="https://github.com/zhanh-he/casm-beat-tracking/blob/main/casm/docs/API.md" target="_blank" rel="noopener noreferrer">Official CASM API</a>.</p>
+<div class="table-wrap"><table>
+<caption>Current research availability — not local speed claims</caption>
+<thead><tr><th>Candidate</th><th>Verified availability</th><th>CPU conclusion</th></tr></thead>
+<tbody>
+<tr><td><a href="https://github.com/ASLP-lab/SongFormer" target="_blank" rel="noopener noreferrer">SongFormer</a></td><td>Author code and model weights are public. The pipeline uses two audio encoders.</td><td>The advertised 2–4 seconds was measured on an NVIDIA L40, excluding loading. No faster CPU replacement is established here.</td></tr>
+<tr><td><a href="https://ismir2026program.ismir.net/lbd_m9.html" target="_blank" rel="noopener noreferrer">SongMamba</a></td><td>Official 2026 paper and competition results are available. A runnable author checkpoint was not verified in this bounded review.</td><td>Reported downstream GPU gains do not establish end-to-end CPU speed or remove encoder extraction cost.</td></tr>
+<tr><td><a href="https://github.com/Multimodal-Music-Research-Lab/SCALE#installation" target="_blank" rel="noopener noreferrer">SCALE</a></td><td>Code and a pretrained checkpoint are public.</td><td>The official setup requires CUDA and CUDA extensions. It is not a drop-in candidate for this CPU-only test.</td></tr>
+</tbody></table></div>
+<p>Official structure results also show tradeoffs between boundary detection and functional labels. They are not a guarantee for an electronic-music library, a DJ transition, or a different processor. <a href="https://futuremirex.com/mirex/wiki/2026:Music_Structure_Analysis_Results" target="_blank" rel="noopener noreferrer">2026 evaluation results (read-only snapshot)</a>.</p>
+</section>
+<footer class="foot"><strong>Progress checkpoint:</strong> library and catalogue verification are complete; the full ten-output daily mix test remains in progress at three verified publications. Model benchmarks are complete and did not change production models. This page contains aggregates and public research links only; no collection inventory, audio, listening history, credentials, or source data is embedded.</footer>
+</main></body></html>
