@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Elektrowave — new 64-case selector review</title>
+<style>
+:root{color-scheme:dark}body{margin:0;background:#10151c;color:#e8edf3;font:16px/1.6 system-ui,sans-serif}main{max-width:960px;margin:auto;padding:32px 22px}h1,h2,h3{line-height:1.2}h1{font-size:clamp(1.8rem,4vw,2.7rem)}.status{background:#1b3029;border-left:5px solid #82d3ac;padding:18px 22px}.limit{background:#352a1b;border-left:5px solid #efc17b;padding:16px 22px}table{border-collapse:collapse;width:100%;margin:20px 0}th,td{text-align:left;border-bottom:1px solid #344252;padding:12px 10px}th{color:#b9cbe0}article,details{background:#19222d;border:1px solid #344252;border-radius:10px;padding:18px 22px;margin:20px 0}dt{font-weight:700;color:#b9cbe0;margin-top:12px}dd{margin:3px 0;overflow-wrap:anywhere}code{overflow-wrap:anywhere;font-size:.86em;color:#b6efd5}.muted,footer{color:#aebaca}li{margin:8px 0}footer{margin-top:30px}@media(max-width:600px){main{padding:24px 12px}th,td{padding:9px 5px;font-size:.88rem}}
+</style>
+<main>
+<p class="muted">27 December 2026 · New user-authorized selection · Review only</p>
+<h1>64 selector integration checks pass on both runtimes</h1>
+<div class="status">Fresh isolated local and remote runs passed the same 64 integration checks: 46 isolation cases and 18 real-core cases. Both recorded zero failures, errors, skips and candidate boundary violations. Bundle bytes remained unchanged.</div>
+<h2>Recorded runs</h2>
+<table>
+<thead><tr><th>Run</th><th>Python</th><th>Integration checks</th><th>Failures / errors / skips</th><th>Bundle integrity</th></tr></thead>
+<tbody>
+<tr><td>Local isolated runner</td><td>3.14.11</td><td>64 passed</td><td>0 / 0 / 0</td><td>Unchanged</td></tr>
+<tr><td>Remote isolated runner</td><td>3.13.5</td><td>64 passed</td><td>0 / 0 / 0</td><td>Unchanged</td></tr>
+</tbody>
+</table>
+<p>The ordered test identifiers match across both runs. This is a new, explicitly user-authorized 16-file component selection, not the missing original roster beginning <code>06316e7e</code> or its receipt beginning <code>74c27cc5</code>. No historical seal or receipt was fabricated. The separate 45-case unit file was not freshly run as a full suite.</p>
+<h2>What these checks establish</h2>
+<ul>
+<li><strong>SoundCloud metadata policy:</strong> all five genres were checked. Only Electro and Techno are selected; House, Minimal and Breakbeat / Drum &amp; Bass remain excluded even with all readiness flags enabled. Selected jobs retain every readiness gate, including Artist Pro. Desired metadata specifies one managed slot per selected genre, at most two slots and 7,200 seconds total. Replay preserves existing receipt and rotation bytes.</li>
+<li><strong>Metadata only:</strong> no SoundCloud upload, deletion, replacement, rotation, quota enforcement or backup/recovery operation was executed or validated by this policy test.</li>
+<li><strong>Callback control flow:</strong> both caller paths enter optional callback work after the actual publisher delivery function returns; that function itself is unchanged. All five adapter handlers catch Exception. KeyboardInterrupt and SystemExit propagate through the tested stages, including real atomic-install cancellation and cleanup; ordinary optional failures remain isolated.</li>
+<li><strong>Execution limits:</strong> one approved native patch process ran only in the designated isolation case and private scratch space. The 18 real-core cases used no child processes or network calls.</li>
+</ul>
+<h2>Remaining rollout gates</h2>
+<div class="limit"><strong>No live activation.</strong> Real Owner behavior, scopes and sink bindings remain simulated. This selected packet contains no concrete admitted observability sink implementation. Passing these checks does not establish deployability.</div>
+<p>The separate Owner ownership acknowledgement has been received. It is an undertaking to provide and source-pin concrete sinks with exact dependencies, existing paths, write budgets and tests; it does not independently verify those sources, admit the sink or approve activation. Canonical rollout still requires actual Owner/sink admission and reconciliation of the dispatcher outbox, readiness and original activation baseline. Current candidate and live sources were untouched.</p>
+<p>The selected caller patch supplies no platform-readiness configuration, so its defaults remain blocked. The policy checks supplied explicit readiness. Existing-manifest replay is byte-preserving; this review does not migrate earlier records.</p>
+<details><summary>Exact selected identities</summary>
+<dl>
+<dt>New Root final verification seal</dt><dd><code>26140fba17b6b6d709c89d4e96617e89ca63462fa6beacc3d3a01c0a2ba4c1a6</code></dd>
+<dt>New Root component-selection manifest</dt><dd><code>9940a5febe8681ea687dbd87d43cc346c96a223c56f3f0e0a4a403bdeb1c0f63</code></dd>
+<dt>Pure callback core</dt><dd><code>82f0e80b1da4d22be3102084d997053ad63c4b96e036967b17a758102039c153</code></dd>
+<dt>Fixture unit-test source</dt><dd><code>365af6b41d0f21ee9c5f9877b4ef484185c33f75f8a0509805bc67c7bba4c9f2</code></dd>
+<dt>Adapter</dt><dd><code>3f24d8f00a11bb315cd26fba441de5b8d257902fbebb395cbf67ec332c33a4d6</code></dd>
+<dt>Caller patch</dt><dd><code>30d8b6a2469728b95dbc5b843e6289c8bed99bdf024e2de45f5641e11b0f8020</code></dd>
+<dt>46-case isolation test source</dt><dd><code>e45cce2a758ccd330ce8cde663cf8c8b5c0f55d81fe546d14feb44fcc61017ef</code></dd>
+<dt>18-case real-core test source</dt><dd><code>fa59b4f2cfaa4454d25354d106380dcf76916ff2f565ba19a555adbae6c411f3</code></dd>
+</dl>
+</details>
+<h2>Security Report</h2>
+<p class="muted">Guided by: file-handling-and-uploads, supply-chain-security, logging, devops-ci-cd-containers.</p>
+<article>
+<h3>Execution boundary</h3>
+<dl>
+<dt>Issue</dt><dd>Test imports, processes or writes may escape controls installed only after import.</dd>
+<dt>Location</dt><dd>Disposable isolated runners and read-only component bundle.</dd>
+<dt>Severity</dt><dd>High</dd>
+<dt>Status</dt><dd>Mitigated</dd>
+<dt>Action</dt><dd>Recorded runs used private process/network namespaces, dropped capabilities, no-new-privileges, read-only bundle/system/harness mounts and private writable work space. Guard self-checks passed, no candidate violations were recorded and bundle bytes stayed unchanged. The sole approved patch process was restricted to its designated private-scratch test.</dd>
+<dt>Residual risk</dt><dd>This verifies an isolated execution boundary, not production Owner authorization, actual sink admission or safe live SoundCloud rotation.</dd>
+</dl>
+</article>
+<article>
+<h3>Stop-control propagation in the candidate</h3>
+<dl>
+<dt>Issue</dt><dd>Broad exception handlers can swallow cancellation and turn it into an ordinary callback failure.</dd>
+<dt>Location</dt><dd>Selected callback adapter and real-core atomic-install integration checks.</dd>
+<dt>Severity</dt><dd>Medium</dd>
+<dt>Status</dt><dd>Remediated</dd>
+<dt>Action</dt><dd>The review candidate uses Exception in all five adapter handlers. Tests cover unchanged KeyboardInterrupt/SystemExit propagation through publisher, read, callback and sink stages, plus real atomic-install cancellation cleanup. Ordinary optional failures are isolated without rewriting the publisher result.</dd>
+<dt>Residual risk</dt><dd>Candidate remediation has not been activated. Real Owner and concrete sink behavior remain unverified and must preserve the same semantics.</dd>
+</dl>
+</article>
+<article>
+<h3>New selection with explicit provenance</h3>
+<dl>
+<dt>Issue</dt><dd>A newly assembled review set could be mistaken for the unavailable historical sealed packet.</dd>
+<dt>Location</dt><dd>New component-selection manifest, dependency metadata and review claims.</dd>
+<dt>Severity</dt><dd>Medium</dd>
+<dt>Status</dt><dd>Mitigated</dd>
+<dt>Action</dt><dd>Used the explicitly authorized exact source/test selection and existing parent-core pin metadata, preserving all selected bytes and recording their original provenance. The packet is labeled new, with no claim to reproduce the missing original roster or receipt. Obsolete historical results, a different core snapshot and unrelated concrete observability sources were excluded.</dd>
+<dt>Residual risk</dt><dd>The missing historical seal remains unavailable. Exact new selection and passing simulated integration tests do not prove canonical source compatibility or actual sink admission.</dd>
+</dl>
+</article>
+<footer>Aggregate review evidence only. No private infrastructure details, credentials, raw acknowledgement, logs, source snapshots, transaction data or media are included.</footer>
+</main>
+</html>
