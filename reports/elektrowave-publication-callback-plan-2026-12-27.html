@@ -39,6 +39,16 @@
 <li><strong>Ko-fi:</strong> <a href="https://ko-fi.com/post/Linville-Gorge-Techno-25-December-2026-H5W22D7YKB">public announcement with the matching Mixcloud cover</a>. Anonymous checks confirm title, body, listening link, author and a loaded featured image. The existing saved record was completed; no duplicate post was created.</li>
 <li><strong>YouTube:</strong> the real channel does not currently offer Create post. No submission or video upload was claimed.</li>
 </ul>
+<h2>Ko-fi promotion: what is live</h2>
+<p>The original provider-supplied horizontal JPEG was reused unchanged. This was a separate, authorized promotion; it does not enable automatic Patreon or Ko-fi release posting.</p>
+<ul>
+<li><strong>Website:</strong> the <a href="https://elektrowave.net/#community">community support card</a> is live. Desktop and mobile checks verified the card and Ko-fi destination.</li>
+<li><strong>Discord:</strong> the promotion is live in the <a href="https://discord.gg/J5Gkfn2r6b">Elektrowave community</a>. Official message read-back verified the Ko-fi link, image and no mentions. The uploaded inline image matched the original provider image byte for byte by SHA-256. Exactly one POST occurred; replay returned the saved result without another request.</li>
+<li><strong>YouTube:</strong> the existing profile link to <a href="https://ko-fi.com/elektrowave">Elektrowave on Ko-fi</a> was verified. No duplicate link or Community post was created.</li>
+<li><strong>SoundCloud:</strong> the support link was saved on the brand profile and verified after reload.</li>
+<li><strong>Mixcloud:</strong> the profile editor failed to initialize; no change was saved.</li>
+<li><strong>TikTok:</strong> Google sign-in is available, but profile-edit requests returned empty responses. A user step remains pending; no profile change is claimed.</li>
+</ul>
 <h2>The callback contract</h2>
 <ol>
 <li><strong>Wait for the real publisher operation to commit.</strong> Generation completion, a private backup upload, generic <code>PASS</code>, and a draft receipt are insufficient.</li>
@@ -52,22 +62,58 @@
 
 <h2>Delivery sequence</h2>
 <ol>
-<li>Review and integrate the metadata-only callback through the existing publisher’s normal source and authority controls. Validate with fixtures and an isolated outbox, then use explicitly selected existing public Mixcloud releases for controlled link-post tests without downloading audio.</li>
-<li>Enable the Discord delivery adapter after its secret and destination are configured. Store the remote message ID, honor rate limits and retry without rerunning upstream work. Recheck that the Mixcloud link is still public before a delayed post; retain a superseded job’s provenance instead of announcing an unavailable mix.</li>
-<li>Produce manual packages for Patreon, Ko-fi and Community posts. Keep unavailable accounts and unconfigured APIs explicitly blocked.</li>
+<li>The active independent reader consumes committed publication receipts without changing producer code, authority or registry. Its activation baseline excludes the ten mixes already public. The optional in-process producer overlay remains inactive.</li>
+<li>The configured Discord adapter stores verified remote message IDs and preserves uncertain outcomes for reconciliation. It rechecks public Mixcloud availability before delayed delivery. The one-time Ko-fi promotion uses a separate ledger and leaves mix-delivery records untouched.</li>
+<li>Patreon and Ko-fi queue integration and the whole-job browser API remain in progress and uninstalled. Automatic publishing stays gated until the whole-job coordinator and independent live acceptance are complete. A newly assigned Bodie Island acceptance run is pending; it is not a completed post.</li>
 <li>Add eligible media adapters individually, with rights, account, API and capacity checks. Pin any media needed by a later worker through the existing retention system.</li>
 <li>Keep per-platform receipts, retry deadlines and queue-capacity metrics. Surface failures in the existing automation snapshot and digest. Instrument any new network adapter through the established telemetry wrapper.</li>
 </ol>
-<p class="muted" id="implementation-state">Live status: the independent completion-receipt reader and Discord dispatcher are enabled on a two-minute schedule. The first scheduled run succeeded, skipped four unfinished publication receipts without false failures, and left the genuine historical delivery at one attempt. The activation baseline excludes the ten mixes already public, preventing backfill. Producer code, authority, registry and generation services are not changed by this dispatcher. Its final worker suite passed 97 checks. The optional in-process callback/reporting suites passed 132 checks; that separate producer overlay is inactive. Real existing-release posts are verified on Discord, Patreon and Ko-fi, including the matching featured image on Ko-fi. Other platforms retain their manual or account/API/rights gates.</p>
+<p class="muted" id="implementation-state">Live status: the independent completion-receipt reader and Discord dispatcher are enabled on a two-minute schedule. The first scheduled run succeeded, skipped four unfinished publication receipts without false failures, and left the genuine historical delivery at one attempt. The activation baseline excludes the ten mixes already public, preventing backfill. Producer code, authority, registry and generation services are not changed by this dispatcher. Its final worker suite passed 97 checks. The optional in-process callback/reporting suites passed 132 checks; that separate producer overlay is inactive. Existing-release posts are verified on Discord, Patreon and Ko-fi. The frozen browser adapter passed 103 checks; common-cover handling passed 31 and the promotion sender passed 14. These test results do not establish unattended Patreon or Ko-fi delivery: queue and whole-job coordination remain in progress and uninstalled, and the new Bodie Island live acceptance remains pending. Other platforms retain their manual or account/API/rights gates.</p>
 <h2>Security Report</h2>
+<p><strong>Stale owner or new-document verification</strong></p>
+<ul>
+<li><strong>Issue:</strong> Verification race and incorrect account authorization (CWE-367, CWE-862).</li>
+<li><strong>Location:</strong> Background browser owner verification.</li>
+<li><strong>Severity:</strong> High.</li>
+<li><strong>Status:</strong> Remediated.</li>
+<li><strong>Action:</strong> Use a fresh verification target and bind its frame and loader before and after the captured owner proof. Thirteen navigation-race tests cover stale and changed documents.</li>
+<li><strong>Residual risk:</strong> Account authorization must still be checked for every operation; these fixes do not enable unattended publishing.</li>
+</ul>
+<p><strong>Wrong target or foreground ownership</strong></p>
+<ul>
+<li><strong>Issue:</strong> Missing authorization and protection checks for browser actions (CWE-862, CWE-693).</li>
+<li><strong>Location:</strong> Background browser action guards.</li>
+<li><strong>Severity:</strong> High.</li>
+<li><strong>Status:</strong> Remediated.</li>
+<li><strong>Action:</strong> Require hidden, unfocused target state and the expected context-marker ownership proof before guarded operations.</li>
+<li><strong>Residual risk:</strong> A changed browser session requires fresh proof; a prior successful check is not reusable authorization.</li>
+</ul>
+<p><strong>Interleaved publishing phases</strong></p>
+<ul>
+<li><strong>Issue:</strong> Concurrent browser-job phase interleaving (CWE-362).</li>
+<li><strong>Location:</strong> Patreon and Ko-fi whole-job coordination.</li>
+<li><strong>Severity:</strong> High.</li>
+<li><strong>Status:</strong> Identified.</li>
+<li><strong>Action:</strong> No production changes made. Keep automatic publishing blocked until one whole-job coordinator holds ownership across preparation, submission and verification; complete its independent acceptance before installation.</li>
+<li><strong>Residual risk:</strong> Individually guarded phases can still interleave without the completed coordinator. The deployment gate remains closed.</li>
+</ul>
 <p><strong>Unsafe delivery-state paths</strong></p>
 <ul>
 <li><strong>Issue:</strong> Symlink following and unintended file access (CWE-59).</li>
 <li><strong>Location:</strong> Local delivery-state stores and callback manifest readers.</li>
 <li><strong>Severity:</strong> Medium.</li>
-<li><strong>Status:</strong> Prevented before deployment.</li>
+<li><strong>Status:</strong> Prevented.</li>
 <li><strong>Action:</strong> Added owned private directories, no-follow file access, hard-link checks, bounded records and concurrency tests.</li>
 <li><strong>Residual risk:</strong> A compromised operating-system account remains outside this protection.</li>
+</ul>
+<p><strong>Visible payment iframe omitted from the privacy guard</strong></p>
+<ul>
+<li><strong>Issue:</strong> Potential exposure of payment UI or data (CWE-200).</li>
+<li><strong>Location:</strong> Browser payment-visibility checks.</li>
+<li><strong>Severity:</strong> Medium.</li>
+<li><strong>Status:</strong> Mitigated.</li>
+<li><strong>Action:</strong> Added the exact visible Stripe iframe guard; five regression tests cover the payment-visibility boundary.</li>
+<li><strong>Residual risk:</strong> Embedded payment UI can change. Recheck visibility and leave sensitive payment entry to the user.</li>
 </ul>
 <p><strong>Webhook credential handling</strong></p>
 <ul>
@@ -78,7 +124,7 @@
 <li><strong>Action:</strong> Kept the local webhook in the system keyring and supplied the headless worker through a private systemd credential. Used a fixed HTTPS host, disabled redirects, redacted telemetry paths and tested that failures do not expose tokens. No credential is present in this report or application source.</li>
 <li><strong>Residual risk:</strong> Public availability can change after the last metadata check; uncertain deliveries require reconciliation rather than a blind retry.</li>
 </ul>
-<p class="muted">Guided by CodeGuard: API services, file handling, hardcoded credentials and logging.</p>
+<p class="muted">Guided by CodeGuard: authorization-access-control, session-management-and-cookies, file-handling-and-uploads, api-web-services, privacy-data-protection, hardcoded-credentials and logging.</p>
 <footer>Prepared for Elektrowave. Official documentation checked 27 December 2026. Platform access, quotas and policies can change. Only sanitized implementation and validation information is included here.</footer>
 </main>
 <script>
