@@ -1,0 +1,4 @@
+interface:
+  display_name: "AdGuard Exceptions"
+  short_description: "Add device-specific AdGuard Home exceptions"
+  default_prompt: "Use $adguard-exceptions to add a scoped exception for one device while preserving other clients and global settings."
