@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Elektrowave — isolated legacy callback review</title>
+<style>
+:root{color-scheme:dark}body{margin:0;background:#10151c;color:#e8edf3;font:16px/1.6 system-ui,sans-serif}main{max-width:960px;margin:auto;padding:32px 22px}h1,h2,h3{line-height:1.2}h1{font-size:clamp(1.8rem,4vw,2.7rem)}.status{background:#1b3029;border-left:5px solid #82d3ac;padding:18px 22px}.limit{background:#352a1b;border-left:5px solid #efc17b;padding:16px 22px}table{border-collapse:collapse;width:100%;margin:20px 0}th,td{text-align:left;border-bottom:1px solid #344252;padding:12px 10px}th{color:#b9cbe0}article,details{background:#19222d;border:1px solid #344252;border-radius:10px;padding:18px 22px;margin:20px 0}dt{font-weight:700;color:#b9cbe0;margin-top:12px}dd{margin:3px 0;overflow-wrap:anywhere}code{overflow-wrap:anywhere;font-size:.86em;color:#b6efd5}.muted,footer{color:#aebaca}li{margin:8px 0}footer{margin-top:30px}@media(max-width:600px){main{padding:24px 12px}th,td{padding:9px 5px;font-size:.88rem}}
+</style>
+<main>
+<p class="muted">27 December 2026 · Isolated review · No live activation</p>
+<h1>Legacy callback: 55 integration checks pass on both Python versions</h1>
+<div class="status">The exact selected historical callback source, adapter, caller patch and fixture tests were checked in isolated local and remote runs. Both completed the same 55 integration checks with no failures, errors, skips or candidate boundary violations. All bundle bytes remained unchanged.</div>
+<h2>Recorded runs</h2>
+<table>
+<thead><tr><th>Run</th><th>Python</th><th>Integration checks</th><th>Failures / errors / skips</th><th>Bundle integrity</th></tr></thead>
+<tbody>
+<tr><td>Local isolated runner</td><td>3.14.11</td><td>55 passed</td><td>0 / 0 / 0</td><td>Unchanged</td></tr>
+<tr><td>Remote isolated runner</td><td>3.13.5</td><td>55 passed</td><td>0 / 0 / 0</td><td>Unchanged</td></tr>
+</tbody>
+</table>
+<p>The ordered test identifiers match across both runs: 41 integration-isolation cases and 14 cases using the selected real pure core. This is a fresh result for those 55 integration checks; it does not claim that a separate 40-test unit suite was rerun.</p>
+<h2>What remains unverified</h2>
+<div class="limit"><strong>No live activation was performed.</strong> The actual source-pinned observability bindings for <code>failure_sink</code> and <code>observation_sink</code> are still missing. Real Owner and sink behavior remain simulated in these tests. Passing integration checks does not establish a deployable production integration.</div>
+<p>The selected historical contract requires trusted source-pinned sink capabilities to be admitted before publisher delivery. Its refusal of missing bindings is an admission requirement; simulated test bindings do not satisfy that production gate.</p>
+<p>Optional callback work runs only after the actual <code>deliver_after_job</code> returns, and that publisher function itself remains unchanged. Before rollout, the Owner must reconcile the dispatcher outbox, readiness configuration and original activation baseline.</p>
+<ul>
+<li>The current runtime and current candidate were left untouched.</li>
+<li>The selected historical source identities are exact. Sixteen available artifacts match the historical roster, alongside both selected source/test dependencies.</li>
+<li>The original historical seal is incomplete: its 460-byte input-pin metadata document is unavailable and its location is unknown. The review uses explicitly Root-authored replacement metadata carrying the user-selected core and fixture hashes.</li>
+<li>The replacement is identified as new test-preparation metadata, with the missing original and its expected hash recorded. This review packet is not the complete original sealed packet.</li>
+<li>Production source compatibility, real Owner commitment and actual source-pinned sink binding require separate admission and verification before activation.</li>
+</ul>
+<p>A separate new Root review packet was transferred for review with all 32 file hashes verified. Its review seal is <code>3e03bc9317b6092bfdc0c654d043769b850652b31a46d059fa9cc04d43578a97</code>. This is a new review seal, not restoration of the incomplete original historical seal; transfer did not activate it.</p>
+<details><summary>Selected artifact identities</summary>
+<dl>
+<dt>Pure callback core</dt><dd><code>303df8e6ec080b67b248cedab016b6e4bafb0612d39d9c275a7de8d467a6fbab</code></dd>
+<dt>Fixture test source</dt><dd><code>5b2d57e883231445fc32a21ea280e3025cf84068e2fb819c450658e6ccd7792d</code></dd>
+<dt>Historical adapter</dt><dd><code>0e784c2111d93888de6b98d1a748209a81e9136f78d7ee8d16cac179e6696acc</code></dd>
+<dt>Historical caller patch</dt><dd><code>30d8b6a2469728b95dbc5b843e6289c8bed99bdf024e2de45f5641e11b0f8020</code></dd>
+<dt>Incomplete original roster</dt><dd><code>467ab6c6a02a359696138e8f0261bbafe87ffa008c086f7ff961c15da3f02166</code></dd>
+</dl>
+</details>
+<h2>Security Report</h2>
+<p class="muted">Guided by: file-handling-and-uploads, supply-chain-security, logging, devops-ci-cd-containers.</p>
+<article>
+<h3>Test execution boundary</h3>
+<dl>
+<dt>Issue</dt><dd>Candidate test code can execute imports, start processes or write files before a late test guard is installed.</dd>
+<dt>Location</dt><dd>Isolated test runner and disposable review bundle.</dd>
+<dt>Severity</dt><dd>High</dd>
+<dt>Status</dt><dd>Mitigated</dd>
+<dt>Action</dt><dd>Both recorded runs used private process and network namespaces, dropped capabilities, no-new-privileges, read-only system/bundle/harness mounts and a private writable work area. Boundary guard self-checks passed; no candidate violation events were recorded. The patch utility was admitted only for the designated patch-check case in private scratch space. Bundle hashes remained unchanged.</dd>
+<dt>Residual risk</dt><dd>These controls validate the isolated test boundary, not production Owner or sink authorization. The real bindings remain unverified; this result grants no live activation.</dd>
+</dl>
+</article>
+<article>
+<h3>Historical metadata provenance</h3>
+<dl>
+<dt>Issue</dt><dd>Missing historical pin metadata could be mistaken for a complete original sealed artifact set.</dd>
+<dt>Location</dt><dd>Review packet input-pin metadata and provenance manifest.</dd>
+<dt>Severity</dt><dd>Medium</dd>
+<dt>Status</dt><dd>Mitigated</dd>
+<dt>Action</dt><dd>Verified the selected source, fixture, adapter and patch hashes; retained the original roster separately; recorded per-file provenance and exact recovered deltas. The replacement metadata is explicitly Root-authored, names the selected user-confirmed hashes and states that the original metadata is missing. Public reporting contains only aggregate results and source identities, without private logs or raw data.</dd>
+<dt>Residual risk</dt><dd>The original historical seal remains incomplete. A replacement metadata document cannot authenticate the missing original or turn this review packet into the original sealed packet.</dd>
+</dl>
+</article>
+<footer>This report summarizes isolated compatibility evidence. It contains no private infrastructure details, personal registration information, credentials, raw logs, source snapshots or media.</footer>
+</main>
+</html>
