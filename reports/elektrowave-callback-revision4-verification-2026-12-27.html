@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Elektrowave — revision 4 callback review</title>
+<style>
+:root{color-scheme:dark}body{margin:0;background:#10151c;color:#e8edf3;font:16px/1.6 system-ui,sans-serif}main{max-width:960px;margin:auto;padding:32px 22px}h1,h2,h3{line-height:1.2}h1{font-size:clamp(1.8rem,4vw,2.7rem)}.status{background:#1b3029;border-left:5px solid #82d3ac;padding:18px 22px}.limit{background:#352a1b;border-left:5px solid #efc17b;padding:16px 22px}table{border-collapse:collapse;width:100%;margin:20px 0}th,td{text-align:left;border-bottom:1px solid #344252;padding:12px 10px}th{color:#b9cbe0}article,details{background:#19222d;border:1px solid #344252;border-radius:10px;padding:18px 22px;margin:20px 0}dt{font-weight:700;color:#b9cbe0;margin-top:12px}dd{margin:3px 0;overflow-wrap:anywhere}code{overflow-wrap:anywhere;font-size:.86em;color:#b6efd5}.muted,footer{color:#aebaca}li{margin:8px 0}footer{margin-top:30px}@media(max-width:600px){main{padding:24px 12px}th,td{padding:9px 5px;font-size:.88rem}}
+</style>
+<main>
+<p class="muted">27 December 2026 · Revision 4 · Isolated review only</p>
+<h1>61 integration checks pass on both Python versions</h1>
+<div class="status">Fresh isolated local and remote runs passed the same 61 integration checks: 46 isolation cases and 15 cases using the selected real pure core. Both recorded zero failures, errors, skips and candidate boundary violations. Every bundle byte remained unchanged.</div>
+<h2>Recorded runs</h2>
+<table>
+<thead><tr><th>Run</th><th>Python</th><th>Integration checks</th><th>Failures / errors / skips</th><th>Bundle integrity</th></tr></thead>
+<tbody>
+<tr><td>Local isolated runner</td><td>3.14.11</td><td>61 passed</td><td>0 / 0 / 0</td><td>Unchanged</td></tr>
+<tr><td>Remote isolated runner</td><td>3.13.5</td><td>61 passed</td><td>0 / 0 / 0</td><td>Unchanged</td></tr>
+</tbody>
+</table>
+<p>The ordered test identifiers are identical across both runs. These results cover the selected 61 integration checks; a separate 40-test unit suite was not freshly rerun.</p>
+<h2>Scope and outstanding admission</h2>
+<div class="limit"><strong>No live activation was performed.</strong> Revision 4 lacks a concrete observability sink implementation. Real Owner behavior and the <code>failure_sink</code> and <code>observation_sink</code> bindings remain mocked in the tests. Their actual source-pinned admission and behavior are unverified.</div>
+<ul>
+<li>All 19 original revision 4 roster artifacts match their exact hashes and sizes, including the original 707-byte pin metadata. No replacement metadata was used.</li>
+<li>The adapter has five exception handlers, all catching <code>Exception</code>. Cancellation propagates through callback execution, transaction reads, observation and failure sinks, and the real core's atomic install. Ordinary callback failures remain isolated.</li>
+<li>The selected contract requires capability admission before delivery. Optional callback work begins only after the actual publisher delivery function returns; that publisher function itself is unchanged.</li>
+<li>An Owner ownership acknowledgement was received at 17:15 UTC. The Owner undertakes to provide and source-pin concrete sinks on existing paths, with exact dependencies, write budgets and tests before activation. This acknowledgement does not independently verify full hashes, source identity or admission, and does not approve activation.</li>
+<li>Review artifacts were transferred for review only. The runtime and current candidate were untouched; files from a different current revision were excluded.</li>
+<li>Before rollout, the Owner must verify concrete source-pinned sink bindings, actual Owner integration, dispatcher outbox, readiness and the original activation baseline. Passing these isolated tests does not clear those gates.</li>
+<li>The Owner also retains the version-resolution gate between the selected 303 core and the different 82 core before canonical rollout. No silent version substitution is authorized.</li>
+</ul>
+<details><summary>Exact selected identities</summary>
+<dl>
+<dt>Original revision 4 roster</dt><dd><code>5859fa8eb162fdab075965a892d0a9243113ec816a609d1e5c6f62728457db28</code></dd>
+<dt>Pure callback core</dt><dd><code>303df8e6ec080b67b248cedab016b6e4bafb0612d39d9c275a7de8d467a6fbab</code></dd>
+<dt>Fixture test source</dt><dd><code>5b2d57e883231445fc32a21ea280e3025cf84068e2fb819c450658e6ccd7792d</code></dd>
+<dt>Revision 4 adapter</dt><dd><code>3f24d8f00a11bb315cd26fba441de5b8d257902fbebb395cbf67ec332c33a4d6</code></dd>
+<dt>Caller patch</dt><dd><code>30d8b6a2469728b95dbc5b843e6289c8bed99bdf024e2de45f5641e11b0f8020</code></dd>
+</dl>
+</details>
+<h2>Security Report</h2>
+<p class="muted">Guided by: file-handling-and-uploads, supply-chain-security, logging, devops-ci-cd-containers.</p>
+<article>
+<h3>Isolated execution boundary</h3>
+<dl>
+<dt>Issue</dt><dd>Test imports, subprocesses or file writes can escape a late test guard.</dd>
+<dt>Location</dt><dd>Disposable integration test runner and review bundle.</dd>
+<dt>Severity</dt><dd>High</dd>
+<dt>Status</dt><dd>Mitigated</dd>
+<dt>Action</dt><dd>Both recorded runs used private process and network namespaces, dropped capabilities, no-new-privileges, read-only system/bundle/harness mounts and private writable scratch space. Boundary self-checks passed, no candidate violation events were recorded and bundle hashes remained unchanged. The native patch utility was admitted only for the designated patch-check case in private scratch space.</dd>
+<dt>Residual risk</dt><dd>Isolated execution does not establish real Owner authorization or concrete observability binding. No production activation is approved by these tests.</dd>
+</dl>
+</article>
+<article>
+<h3>Cancellation handling in the review candidate</h3>
+<dl>
+<dt>Issue</dt><dd>Broad exception handling can swallow cancellation and misclassify it as an optional callback failure.</dd>
+<dt>Location</dt><dd>Revision 4 callback adapter and real-core atomic-install integration checks.</dd>
+<dt>Severity</dt><dd>Medium</dd>
+<dt>Status</dt><dd>Remediated</dd>
+<dt>Action</dt><dd>In this review candidate only, all five adapter handlers catch Exception rather than BaseException. The selected checks confirm unchanged cancellation propagation through the publisher, transaction read, callback, observation sink, failure sink and real atomic link installation. Ordinary failures remain separately contained without rewriting the publisher result.</dd>
+<dt>Residual risk</dt><dd>This is verified candidate behavior, not a deployed remediation. Concrete Owner and sink implementations remain unverified and must preserve the same semantics.</dd>
+</dl>
+</article>
+<article>
+<h3>Exact revision provenance</h3>
+<dl>
+<dt>Issue</dt><dd>Mixing revisions or substituting metadata could invalidate the interpretation of a passing test result.</dd>
+<dt>Location</dt><dd>Original revision 4 roster, selected dependency copies and review provenance manifest.</dd>
+<dt>Severity</dt><dd>Medium</dd>
+<dt>Status</dt><dd>Mitigated</dd>
+<dt>Action</dt><dd>Verified all 19 original roster files, including original pin metadata, and the exact selected core, fixture, adapter and patch identities. Preserved their bytes, recorded source provenance and excluded different current-revision files. Public reporting retains aggregate results and artifact identities without publishing raw logs, source snapshots or private infrastructure details.</dd>
+<dt>Residual risk</dt><dd>Matching artifacts and passing simulated integrations do not prove current production-source compatibility, actual sink admission or resolution of the core-version gate. Ownership acknowledgement has been received; these technical prerequisites remain open.</dd>
+</dl>
+</article>
+<footer>Review-only compatibility evidence. No private infrastructure addresses, personal registration information, credentials, raw transaction evidence, logs, source snapshots or media are included.</footer>
+</main>
+</html>
