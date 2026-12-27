@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Elektrowave — concrete writer 94-test local review</title>
+<style>
+:root{color-scheme:dark}body{margin:0;background:#10151c;color:#e8edf3;font:16px/1.6 system-ui,sans-serif}main{max-width:960px;margin:auto;padding:32px 22px}h1,h2,h3{line-height:1.2}h1{font-size:clamp(1.8rem,4vw,2.7rem)}.status{background:#352a1b;border-left:5px solid #efc17b;padding:18px 22px}article,details{background:#19222d;border:1px solid #344252;border-radius:10px;padding:18px 22px;margin:20px 0}dt{font-weight:700;color:#b9cbe0;margin-top:12px}dd{margin:3px 0;overflow-wrap:anywhere}code{overflow-wrap:anywhere;font-size:.86em;color:#b6efd5}.muted,footer{color:#aebaca}li{margin:8px 0}footer{margin-top:30px}
+</style>
+<main>
+<p class="muted">27 December 2026 · Local isolated review · Findings remain open</p>
+<h1>94 tests pass; review findings prevent approval</h1>
+<div class="status"><strong>Not approved or deployed.</strong> The exact historical concrete-writer packet passed all 94 tests on local Python 3.14.11. Separate supplemental checks found two unresolved compatibility/counter issues in the reviewed writer. Passing the 94 cases does not clear these findings or canonical admission.</div>
+<h2>Verified scope</h2>
+<p>The 94 cases comprise 46 isolation checks, 18 real-core checks with fake sinks, 23 concrete-writer checks and 7 real-core checks with concrete sinks. There were zero failures, errors, skips or candidate boundary violations. All 29 original roster artifacts and both external dependencies match: 31 payload files in total.</p>
+<p>The original bundle stayed read-only and unchanged. Tests needed disposable runtime copies because they create temporary directories beneath the observability test area; those source copies also retained identical hashes. One approved native patch process ran only in its designated private-scratch case. No other child processes or network calls were admitted for the 94 cases.</p>
+<p>The missing original writer was recovered by reversing the exact recorded public tool edit, then verifying its requested full hash and 16,022-byte size. Recovery did not alter the current candidate. The current writer beginning <code>2d05</code> already has a string-argument change, but it is outside this selected 94-test packet and was not adopted here.</p>
+<p>The separate 45-case core unit suite was not rerun. These results cover the exact 94 selected integration/writer cases.</p>
+<h2>Supplemental checks — separate from the 94 cases</h2>
+<ul>
+<li><strong>Failure reason compatibility:</strong> the selected writer passes <code>RuntimeError(reason)</code> to the SDK. The captured local SDK preserves <code>callback_persistence_failed</code>; the captured target SDK records only <code>RuntimeError</code>. A separate Root probe using an exact validated string preserves the reason in both SDKs. The reviewed writer is unchanged.</li>
+<li><strong>Large failure counter:</strong> input <code>1000000017</code> becomes <code>1000000000</code> in the writer, while the established job API produces <code>1000000018</code>. Last-success value <code>10</code> and failed exit <code>1</code> remain unchanged; the failure still appears as failed. The counter nevertheless decreases.</li>
+</ul>
+<h2>Limits and rollout gates</h2>
+<ul>
+<li>These are local Python 3.14.11 results. Target Python 3.13 execution, loaded dependency identities, live collector behavior and canonical admission were not verified.</li>
+<li>The local SDK file matches the captured local version. The expected local job API installation is absent; tests use the exact captured job API source. The target SDK is an identified captured source, not proof of live target behavior. Optional <code>automation_resilience</code> was absent in the isolated profile; no claim is made about its enabled live identity.</li>
+<li>The writer commits history through its source protocol and exposes separate partial-backend flags. It does not provide physical atomicity across health, history and observation backends. Standard shared SDK summary/metrics are not refreshed by this writer.</li>
+<li>Declared bounds: six stable paths plus three scratch paths, 24 logical write operations, 64 MiB cumulative payload-write budget and 16 MiB history cap. The 0.5-second lock deadline applies per lock, not to the entire operation.</li>
+<li>The earlier Owner undertaking is historical. Later user steering assigns social continuation locally; there is no outstanding remote ACK dependency. Concrete source admission and the existing sole-observer/proof-chain architecture remain unresolved rollout gates.</li>
+<li>No production sources or services were changed, and no calls were made to the execution host. No duplicate application callback was deployed. Real Owner/source-authority integration and live collector visibility are unverified.</li>
+</ul>
+<details><summary>Exact reviewed identities</summary><dl>
+<dt>Original roster</dt><dd><code>1a90ae747a65faf7efd70ca7bf3f65dab79eeb362c08b83021bd102d30dd5474</code></dd>
+<dt>Recovered writer</dt><dd><code>bd9cc6f0faec622d42ede709a5f27fff0db6ce327323a0f9152c36a5876c2ed9</code></dd>
+<dt>Binding proposal</dt><dd><code>72a7b582e32ddc48c5654dc2ddd04cb4b04660fe58e1e32551aa23d54d62688b</code></dd>
+<dt>Caller patch</dt><dd><code>9b5679b5a719e57ee59f918b3ac86b61995b4ad5608c9c5fb5c41e48ddcc1fce</code></dd>
+<dt>Captured local SDK</dt><dd><code>fe265b7cc641b859d7791bb63f8bebf532221d1e59fedccc6af90a7fe1d424d9</code></dd>
+<dt>Captured job API</dt><dd><code>872efa3fe746436a2ad2b9c1fa1ba1ca06fb3d63fb88ec5375ddb3326c7e77ac</code></dd>
+<dt>Captured target SDK — supplemental comparison only</dt><dd><code>a9d1126e2fbe4482abda7e07d2aa10da368edbaf0a8a8e73521c4bcb38fc1641</code></dd>
+</dl></details>
+<h2>Security Report</h2>
+<p class="muted">Guided by: file-handling-and-uploads, supply-chain-security, logging, devops-ci-cd-containers.</p>
+<article><h3>Isolated test execution</h3><dl>
+<dt>Issue</dt><dd>Test imports, processes and writes can escape controls installed only after import.</dd>
+<dt>Location</dt><dd>Disposable local test runner and runtime copies.</dd>
+<dt>Severity</dt><dd>High</dd>
+<dt>Status</dt><dd>Mitigated</dd>
+<dt>Action</dt><dd>Recorded execution used private process/network namespaces, dropped capabilities, no-new-privileges, read-only bundle/system/harness mounts and private writable scratch. Guard self-checks passed; bundle and runtime source hashes stayed unchanged. Only the designated native patch case admitted a child process.</dd>
+<dt>Residual risk</dt><dd>Isolation does not prove target-runtime compatibility, loaded module identities, live collector visibility or production admission.</dd>
+</dl></article>
+<article><h3>Recovered original provenance</h3><dl>
+<dt>Issue</dt><dd>A recovered file could be mistaken for guessed or silently substituted historical source.</dd>
+<dt>Location</dt><dd>Recovered writer and original-roster provenance manifest.</dd>
+<dt>Severity</dt><dd>Medium</dd>
+<dt>Status</dt><dd>Mitigated</dd>
+<dt>Action</dt><dd>Recovered the exact original through a recorded literal edit, verified the requested full hash and 16,022-byte size, preserved recovery provenance, and matched all 31 payload files. No newer writer or target test revision was substituted.</dd>
+<dt>Residual risk</dt><dd>Exact historical identity does not establish correctness or approval; both supplemental findings remain unresolved.</dd>
+</dl></article>
+<article><h3>Failure reason lost with captured target SDK</h3><dl>
+<dt>Issue</dt><dd>Insufficient diagnostic detail in an audit record (CWE-778): the actionable reason becomes a generic exception class.</dd>
+<dt>Location</dt><dd>Reviewed writer's SDK failure-history error argument.</dd>
+<dt>Severity</dt><dd>Low</dd>
+<dt>Status</dt><dd>Identified</dd>
+<dt>Action</dt><dd>No change made to the reviewed writer. The separate comparison shows an exact validated string preserves the safe reason in both captured SDKs. Apply only through a separately reviewed source change, new pin and regression checks.</dd>
+<dt>Residual risk</dt><dd>The reviewed writer loses the reason with the captured target SDK. Enabled optional dependency and live target behavior remain unverified.</dd>
+</dl></article>
+<article><h3>Failure streak can decrease</h3><dl>
+<dt>Issue</dt><dd>Incorrect calculation (CWE-682): accepted large input is clamped below its previous value.</dd>
+<dt>Location</dt><dd>Reviewed writer's consecutive-failure calculation.</dd>
+<dt>Severity</dt><dd>Low</dd>
+<dt>Status</dt><dd>Identified</dd>
+<dt>Action</dt><dd>No change made to the reviewed writer. Define nondecreasing bounded-counter semantics or refuse unsupported preimages, and add boundary tests against the established job API before resealing.</dd>
+<dt>Residual risk</dt><dd>The demonstrated streak decreases despite the job remaining failed and last success being preserved.</dd>
+</dl></article>
+<footer>Sanitized aggregate review evidence. No private addresses, personal information, credentials, raw tool history, logs, source snapshots, SDK data or media are included.</footer>
+</main>
+</html>
